@@ -1,0 +1,23 @@
+	Command being timed: "/hpc/group/jilab/changxin/miniconda3/envs/r-4.1.2/bin/Rscript Smmit.r 10p"
+	User time (seconds): 127.66
+	System time (seconds): 138.54
+	Percent of CPU this job got: 229%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:56.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3217396
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 325
+	Minor (reclaiming a frame) page faults: 332453
+	Voluntary context switches: 6729
+	Involuntary context switches: 2523
+	Swaps: 0
+	File system inputs: 432024
+	File system outputs: 112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,23 @@
+	Command being timed: "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/bin/python scVAEIT.py 10p"
+	User time (seconds): 14763.37
+	System time (seconds): 923.82
+	Percent of CPU this job got: 106%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:04:36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32540764
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 218
+	Minor (reclaiming a frame) page faults: 120569843
+	Voluntary context switches: 23292901
+	Involuntary context switches: 5856082
+	Swaps: 0
+	File system inputs: 304072
+	File system outputs: 2778496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

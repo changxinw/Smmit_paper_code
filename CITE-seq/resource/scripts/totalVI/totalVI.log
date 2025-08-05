@@ -1,0 +1,1423 @@
+Global seed set to 0
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:53: LightningDeprecationWarning: pytorch_lightning.utilities.warnings.rank_zero_deprecation has been deprecated in v1.6 and will be removed in v1.8. Use the equivalent function from the pytorch_lightning.utilities.rank_zero module instead.
+  new_rank_zero_deprecation(
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:58: LightningDeprecationWarning: The `pytorch_lightning.loggers.base.rank_zero_experiment` is deprecated in v1.7 and will be removed in v1.9. Please use `pytorch_lightning.loggers.logger.rank_zero_experiment` instead.
+  return new_rank_zero_deprecation(*args, **kwargs)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Load 10p
+AnnData object with n_obs × n_vars = 7858 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+7858
+Merge RNA and ADT data
+AnnData object with n_obs × n_vars = 7858 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+    obsm: 'protein_expression'
+Train 10p model
+[34mINFO    [0m Using column names from columns of adata.obsm[1m[[0m[32m'protein_expression'[0m[1m][0m                                                                                        
+[34mINFO    [0m Found batches with missing protein expression                                                                                                              
+[34mINFO    [0m Computing empirical prior initialization for protein background.                                                                                           
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py:1892: PossibleUserWarning: The number of training batches (2) is smaller than the logging interval Trainer(log_every_n_steps=10). Set a lower value for log_every_n_steps if you want to see logs for the training epoch.
+  rank_zero_warn(
+Training:   0%|                                                                                                                            | 0/400 [00:00<?, ?it/s]Epoch 1/400:   0%|                                                                                                                         | 0/400 [00:00<?, ?it/s]/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Epoch 1/400:   0%|▎                                                                                                                | 1/400 [00:00<04:47,  1.39it/s]Epoch 1/400:   0%|▏                                                                                        | 1/400 [00:00<04:47,  1.39it/s, loss=4.94e+05, v_num=1]Epoch 2/400:   0%|▏                                                                                        | 1/400 [00:00<04:47,  1.39it/s, loss=4.94e+05, v_num=1]Epoch 2/400:   0%|▍                                                                                        | 2/400 [00:01<03:04,  2.16it/s, loss=4.94e+05, v_num=1]Epoch 2/400:   0%|▍                                                                                        | 2/400 [00:01<03:04,  2.16it/s, loss=6.77e+05, v_num=1]Epoch 3/400:   0%|▍                                                                                        | 2/400 [00:01<03:04,  2.16it/s, loss=6.77e+05, v_num=1]Epoch 3/400:   1%|▋                                                                                        | 3/400 [00:01<02:31,  2.63it/s, loss=6.77e+05, v_num=1]Epoch 3/400:   1%|▋                                                                                        | 3/400 [00:01<02:31,  2.63it/s, loss=6.36e+05, v_num=1]Epoch 4/400:   1%|▋                                                                                        | 3/400 [00:01<02:31,  2.63it/s, loss=6.36e+05, v_num=1]Epoch 4/400:   1%|▉                                                                                        | 4/400 [00:01<02:15,  2.93it/s, loss=6.36e+05, v_num=1]Epoch 4/400:   1%|▉                                                                                        | 4/400 [00:01<02:15,  2.93it/s, loss=5.55e+05, v_num=1]Epoch 5/400:   1%|▉                                                                                        | 4/400 [00:01<02:15,  2.93it/s, loss=5.55e+05, v_num=1]Epoch 5/400:   1%|█                                                                                        | 5/400 [00:01<02:05,  3.14it/s, loss=5.55e+05, v_num=1]Epoch 5/400:   1%|█                                                                                        | 5/400 [00:01<02:05,  3.14it/s, loss=4.85e+05, v_num=1]Epoch 6/400:   1%|█                                                                                        | 5/400 [00:01<02:05,  3.14it/s, loss=4.85e+05, v_num=1]Epoch 6/400:   2%|█▎                                                                                       | 6/400 [00:02<01:59,  3.30it/s, loss=4.85e+05, v_num=1]Epoch 6/400:   2%|█▎                                                                                       | 6/400 [00:02<01:59,  3.30it/s, loss=4.29e+05, v_num=1]Epoch 7/400:   2%|█▎                                                                                       | 6/400 [00:02<01:59,  3.30it/s, loss=4.29e+05, v_num=1]Traceback (most recent call last):
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 68, in <module>
+    run_totalvi(dataset)
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 56, in run_totalvi
+    model.train(batch_size=batch_size, lr=lr)#, adversarial_mixing = False, accelerator="cuda"
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/model/_totalvi.py", line 299, in train
+    return runner()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainrunner.py", line 82, in __call__
+    self.trainer.fit(self.training_plan, self.data_splitter)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainer.py", line 188, in fit
+    super().fit(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 696, in fit
+    self._call_and_handle_interrupt(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 650, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 735, in _fit_impl
+    results = self._run(model, ckpt_path=self.ckpt_path)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1166, in _run
+    results = self._run_stage()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1252, in _run_stage
+    return self._run_train()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1283, in _run_train
+    self.fit_loop.run()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/fit_loop.py", line 271, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 201, in run
+    self.on_advance_end()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 241, in on_advance_end
+    self._run_validation()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 299, in _run_validation
+    self.val_loop.run()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/dataloader/evaluation_loop.py", line 155, in advance
+    dl_outputs = self.epoch_loop.run(self._data_fetcher, dl_max_batches, kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/evaluation_epoch_loop.py", line 143, in advance
+    output = self._evaluation_step(**kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/evaluation_epoch_loop.py", line 240, in _evaluation_step
+    output = self.trainer._call_strategy_hook(hook_name, *kwargs.values())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1704, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 370, in validation_step
+    return self.model.validation_step(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 361, in validation_step
+    _, _, scvi_loss = self.forward(batch, loss_kwargs=self.loss_kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 282, in forward
+    return self.module(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 42, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 276, in forward
+    return _generic_forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 837, in _generic_forward
+    inference_outputs = module.inference(**inference_inputs, **inference_kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 42, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/_totalvae.py", line 491, in inference
+    qz, ql, latent, untran_latent = self.encoder(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/nn/_base_components.py", line 1029, in forward
+    q_z = Normal(qz_m, qz_v.sqrt())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/normal.py", line 56, in __init__
+    super(Normal, self).__init__(batch_shape, validate_args=validate_args)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/distribution.py", line 56, in __init__
+    raise ValueError(
+ValueError: Expected parameter loc (Tensor of shape (785, 20)) of distribution Normal(loc: torch.Size([785, 20]), scale: torch.Size([785, 20])) to satisfy the constraint Real(), but found invalid values:
+tensor([[nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        ...,
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0')
+Epoch 7/400:   2%|█▎                                                                                       | 6/400 [00:03<03:41,  1.78it/s, loss=4.29e+05, v_num=1]
+Global seed set to 0
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:53: LightningDeprecationWarning: pytorch_lightning.utilities.warnings.rank_zero_deprecation has been deprecated in v1.6 and will be removed in v1.8. Use the equivalent function from the pytorch_lightning.utilities.rank_zero module instead.
+  new_rank_zero_deprecation(
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:58: LightningDeprecationWarning: The `pytorch_lightning.loggers.base.rank_zero_experiment` is deprecated in v1.7 and will be removed in v1.9. Please use `pytorch_lightning.loggers.logger.rank_zero_experiment` instead.
+  return new_rank_zero_deprecation(*args, **kwargs)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Load 20p
+AnnData object with n_obs × n_vars = 15724 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+15724
+Merge RNA and ADT data
+AnnData object with n_obs × n_vars = 15724 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+    obsm: 'protein_expression'
+Train 20p model
+[34mINFO    [0m Using column names from columns of adata.obsm[1m[[0m[32m'protein_expression'[0m[1m][0m                                                                                        
+[34mINFO    [0m Found batches with missing protein expression                                                                                                              
+[34mINFO    [0m Computing empirical prior initialization for protein background.                                                                                           
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py:1892: PossibleUserWarning: The number of training batches (4) is smaller than the logging interval Trainer(log_every_n_steps=10). Set a lower value for log_every_n_steps if you want to see logs for the training epoch.
+  rank_zero_warn(
+Training:   0%|                                                                                                                            | 0/400 [00:00<?, ?it/s]Epoch 1/400:   0%|                                                                                                                         | 0/400 [00:00<?, ?it/s]/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Epoch 1/400:   0%|▎                                                                                                                | 1/400 [00:00<06:37,  1.00it/s]Epoch 1/400:   0%|▏                                                                                        | 1/400 [00:00<06:37,  1.00it/s, loss=2.27e+05, v_num=1]Epoch 2/400:   0%|▏                                                                                        | 1/400 [00:01<06:37,  1.00it/s, loss=2.27e+05, v_num=1]Epoch 2/400:   0%|▍                                                                                        | 2/400 [00:01<04:55,  1.35it/s, loss=2.27e+05, v_num=1]Epoch 2/400:   0%|▍                                                                                         | 2/400 [00:01<04:55,  1.35it/s, loss=1.9e+05, v_num=1]Epoch 3/400:   0%|▍                                                                                         | 2/400 [00:01<04:55,  1.35it/s, loss=1.9e+05, v_num=1]Epoch 3/400:   1%|▋                                                                                         | 3/400 [00:02<04:18,  1.53it/s, loss=1.9e+05, v_num=1]Epoch 3/400:   1%|▋                                                                                         | 3/400 [00:02<04:18,  1.53it/s, loss=1.5e+05, v_num=1]Epoch 4/400:   1%|▋                                                                                         | 3/400 [00:02<04:18,  1.53it/s, loss=1.5e+05, v_num=1]Traceback (most recent call last):
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 68, in <module>
+    run_totalvi(dataset)
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 56, in run_totalvi
+    model.train(batch_size=batch_size, lr=lr)#, adversarial_mixing = False, accelerator="cuda"
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/model/_totalvi.py", line 299, in train
+    return runner()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainrunner.py", line 82, in __call__
+    self.trainer.fit(self.training_plan, self.data_splitter)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainer.py", line 188, in fit
+    super().fit(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 696, in fit
+    self._call_and_handle_interrupt(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 650, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 735, in _fit_impl
+    results = self._run(model, ckpt_path=self.ckpt_path)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1166, in _run
+    results = self._run_stage()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1252, in _run_stage
+    return self._run_train()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1283, in _run_train
+    self.fit_loop.run()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/fit_loop.py", line 271, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 203, in advance
+    batch_output = self.batch_loop.run(kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/batch/training_batch_loop.py", line 87, in advance
+    outputs = self.optimizer_loop.run(optimizers, kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 201, in advance
+    result = self._run_optimization(kwargs, self._optimizers[self.optim_progress.optimizer_position])
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 248, in _run_optimization
+    self._optimizer_step(optimizer, opt_idx, kwargs.get("batch_idx", 0), closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 358, in _optimizer_step
+    self.trainer._call_lightning_module_hook(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1550, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/module.py", line 1705, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/optimizer.py", line 168, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, self._optimizer_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 216, in optimizer_step
+    return self.precision_plugin.optimizer_step(model, optimizer, opt_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 153, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 140, in wrapper
+    out = func(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 23, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/adam.py", line 183, in step
+    loss = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 138, in _wrap_closure
+    closure_result = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 146, in __call__
+    self._result = self.closure(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 132, in closure
+    step_output = self._step_fn()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 407, in _training_step
+    training_step_output = self.trainer._call_strategy_hook("training_step", *kwargs.values())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1704, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 358, in training_step
+    return self.model.training_step(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 559, in training_step
+    inference_outputs, _, scvi_loss = self.forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 282, in forward
+    return self.module(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 276, in forward
+    return _generic_forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 841, in _generic_forward
+    generative_outputs = module.generative(**generative_inputs, **generative_kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/_totalvae.py", line 401, in generative
+    px_, py_, log_pro_back_mean = self.decoder(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/nn/_base_components.py", line 887, in forward
+    log_pro_back_mean = Normal(py_["back_alpha"], py_["back_beta"]).rsample()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/normal.py", line 56, in __init__
+    super(Normal, self).__init__(batch_shape, validate_args=validate_args)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/distribution.py", line 56, in __init__
+    raise ValueError(
+ValueError: Expected parameter scale (Tensor of shape (4096, 134)) of distribution Normal(loc: torch.Size([4096, 134]), scale: torch.Size([4096, 134])) to satisfy the constraint GreaterThan(lower_bound=0.0), but found invalid values:
+tensor([[0.1072, 0.0966, 0.0831,  ..., 0.0672, 0.0742, 0.0758],
+        [0.0826, 0.0632, 0.0797,  ..., 0.0812, 0.0622, 0.0639],
+        [0.1558, 0.1325, 0.0998,  ..., 0.0749, 0.1131, 0.1233],
+        ...,
+        [0.0701, 0.0541, 0.0542,  ..., 0.0791, 0.0665, 0.0748],
+        [0.0846, 0.0688, 0.0638,  ..., 0.0919, 0.0724, 0.1004],
+        [0.0926, 0.1036, 0.0703,  ..., 0.0812, 0.0882, 0.0773]],
+       device='cuda:0', grad_fn=<ExpBackward0>)
+Epoch 4/400:   1%|▋                                                                                         | 3/400 [00:03<06:57,  1.05s/it, loss=1.5e+05, v_num=1]
+Global seed set to 0
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:53: LightningDeprecationWarning: pytorch_lightning.utilities.warnings.rank_zero_deprecation has been deprecated in v1.6 and will be removed in v1.8. Use the equivalent function from the pytorch_lightning.utilities.rank_zero module instead.
+  new_rank_zero_deprecation(
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:58: LightningDeprecationWarning: The `pytorch_lightning.loggers.base.rank_zero_experiment` is deprecated in v1.7 and will be removed in v1.9. Please use `pytorch_lightning.loggers.logger.rank_zero_experiment` instead.
+  return new_rank_zero_deprecation(*args, **kwargs)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Load 30p
+AnnData object with n_obs × n_vars = 23589 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+23589
+Merge RNA and ADT data
+AnnData object with n_obs × n_vars = 23589 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+    obsm: 'protein_expression'
+Train 30p model
+[34mINFO    [0m Using column names from columns of adata.obsm[1m[[0m[32m'protein_expression'[0m[1m][0m                                                                                        
+[34mINFO    [0m Found batches with missing protein expression                                                                                                              
+[34mINFO    [0m Computing empirical prior initialization for protein background.                                                                                           
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py:1892: PossibleUserWarning: The number of training batches (6) is smaller than the logging interval Trainer(log_every_n_steps=10). Set a lower value for log_every_n_steps if you want to see logs for the training epoch.
+  rank_zero_warn(
+Training:   0%|                                                                                                                            | 0/339 [00:00<?, ?it/s]Epoch 1/339:   0%|                                                                                                                         | 0/339 [00:00<?, ?it/s]/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Epoch 1/339:   0%|▎                                                                                                                | 1/339 [00:01<07:03,  1.25s/it]Epoch 1/339:   0%|▎                                                                                        | 1/339 [00:01<07:03,  1.25s/it, loss=2.24e+05, v_num=1]Epoch 2/339:   0%|▎                                                                                        | 1/339 [00:01<07:03,  1.25s/it, loss=2.24e+05, v_num=1]Traceback (most recent call last):
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 68, in <module>
+    run_totalvi(dataset)
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 56, in run_totalvi
+    model.train(batch_size=batch_size, lr=lr)#, adversarial_mixing = False, accelerator="cuda"
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/model/_totalvi.py", line 299, in train
+    return runner()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainrunner.py", line 82, in __call__
+    self.trainer.fit(self.training_plan, self.data_splitter)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainer.py", line 188, in fit
+    super().fit(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 696, in fit
+    self._call_and_handle_interrupt(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 650, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 735, in _fit_impl
+    results = self._run(model, ckpt_path=self.ckpt_path)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1166, in _run
+    results = self._run_stage()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1252, in _run_stage
+    return self._run_train()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1283, in _run_train
+    self.fit_loop.run()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/fit_loop.py", line 271, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 203, in advance
+    batch_output = self.batch_loop.run(kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/batch/training_batch_loop.py", line 87, in advance
+    outputs = self.optimizer_loop.run(optimizers, kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 201, in advance
+    result = self._run_optimization(kwargs, self._optimizers[self.optim_progress.optimizer_position])
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 248, in _run_optimization
+    self._optimizer_step(optimizer, opt_idx, kwargs.get("batch_idx", 0), closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 358, in _optimizer_step
+    self.trainer._call_lightning_module_hook(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1550, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/module.py", line 1705, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/optimizer.py", line 168, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, self._optimizer_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 216, in optimizer_step
+    return self.precision_plugin.optimizer_step(model, optimizer, opt_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 153, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 140, in wrapper
+    out = func(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 23, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/adam.py", line 183, in step
+    loss = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 138, in _wrap_closure
+    closure_result = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 146, in __call__
+    self._result = self.closure(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 132, in closure
+    step_output = self._step_fn()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 407, in _training_step
+    training_step_output = self.trainer._call_strategy_hook("training_step", *kwargs.values())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1704, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 358, in training_step
+    return self.model.training_step(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 559, in training_step
+    inference_outputs, _, scvi_loss = self.forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 282, in forward
+    return self.module(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 276, in forward
+    return _generic_forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 837, in _generic_forward
+    inference_outputs = module.inference(**inference_inputs, **inference_kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/_totalvae.py", line 491, in inference
+    qz, ql, latent, untran_latent = self.encoder(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/nn/_base_components.py", line 1029, in forward
+    q_z = Normal(qz_m, qz_v.sqrt())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/normal.py", line 56, in __init__
+    super(Normal, self).__init__(batch_shape, validate_args=validate_args)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/distribution.py", line 56, in __init__
+    raise ValueError(
+ValueError: Expected parameter loc (Tensor of shape (4096, 20)) of distribution Normal(loc: torch.Size([4096, 20]), scale: torch.Size([4096, 20])) to satisfy the constraint Real(), but found invalid values:
+tensor([[nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        ...,
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0',
+       grad_fn=<AddmmBackward0>)
+Epoch 2/339:   0%|▎                                                                                        | 1/339 [00:02<13:50,  2.46s/it, loss=2.24e+05, v_num=1]
+Global seed set to 0
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:53: LightningDeprecationWarning: pytorch_lightning.utilities.warnings.rank_zero_deprecation has been deprecated in v1.6 and will be removed in v1.8. Use the equivalent function from the pytorch_lightning.utilities.rank_zero module instead.
+  new_rank_zero_deprecation(
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:58: LightningDeprecationWarning: The `pytorch_lightning.loggers.base.rank_zero_experiment` is deprecated in v1.7 and will be removed in v1.9. Please use `pytorch_lightning.loggers.logger.rank_zero_experiment` instead.
+  return new_rank_zero_deprecation(*args, **kwargs)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Load 40p
+AnnData object with n_obs × n_vars = 31456 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+31456
+Merge RNA and ADT data
+AnnData object with n_obs × n_vars = 31456 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+    obsm: 'protein_expression'
+Train 40p model
+[34mINFO    [0m Using column names from columns of adata.obsm[1m[[0m[32m'protein_expression'[0m[1m][0m                                                                                        
+[34mINFO    [0m Found batches with missing protein expression                                                                                                              
+[34mINFO    [0m Computing empirical prior initialization for protein background.                                                                                           
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py:1892: PossibleUserWarning: The number of training batches (7) is smaller than the logging interval Trainer(log_every_n_steps=10). Set a lower value for log_every_n_steps if you want to see logs for the training epoch.
+  rank_zero_warn(
+Training:   0%|                                                                                                                            | 0/254 [00:00<?, ?it/s]Epoch 1/254:   0%|                                                                                                                         | 0/254 [00:00<?, ?it/s]/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Epoch 1/254:   0%|▍                                                                                                                | 1/254 [00:01<06:17,  1.49s/it]Epoch 1/254:   0%|▎                                                                                        | 1/254 [00:01<06:17,  1.49s/it, loss=1.27e+05, v_num=1]Epoch 2/254:   0%|▎                                                                                        | 1/254 [00:01<06:17,  1.49s/it, loss=1.27e+05, v_num=1]Traceback (most recent call last):
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 68, in <module>
+    run_totalvi(dataset)
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 56, in run_totalvi
+    model.train(batch_size=batch_size, lr=lr)#, adversarial_mixing = False, accelerator="cuda"
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/model/_totalvi.py", line 299, in train
+    return runner()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainrunner.py", line 82, in __call__
+    self.trainer.fit(self.training_plan, self.data_splitter)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainer.py", line 188, in fit
+    super().fit(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 696, in fit
+    self._call_and_handle_interrupt(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 650, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 735, in _fit_impl
+    results = self._run(model, ckpt_path=self.ckpt_path)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1166, in _run
+    results = self._run_stage()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1252, in _run_stage
+    return self._run_train()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1283, in _run_train
+    self.fit_loop.run()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/fit_loop.py", line 271, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 203, in advance
+    batch_output = self.batch_loop.run(kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/batch/training_batch_loop.py", line 87, in advance
+    outputs = self.optimizer_loop.run(optimizers, kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 201, in advance
+    result = self._run_optimization(kwargs, self._optimizers[self.optim_progress.optimizer_position])
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 248, in _run_optimization
+    self._optimizer_step(optimizer, opt_idx, kwargs.get("batch_idx", 0), closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 358, in _optimizer_step
+    self.trainer._call_lightning_module_hook(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1550, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/module.py", line 1705, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/optimizer.py", line 168, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, self._optimizer_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 216, in optimizer_step
+    return self.precision_plugin.optimizer_step(model, optimizer, opt_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 153, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 140, in wrapper
+    out = func(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 23, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/adam.py", line 183, in step
+    loss = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 138, in _wrap_closure
+    closure_result = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 146, in __call__
+    self._result = self.closure(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 132, in closure
+    step_output = self._step_fn()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 407, in _training_step
+    training_step_output = self.trainer._call_strategy_hook("training_step", *kwargs.values())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1704, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 358, in training_step
+    return self.model.training_step(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 559, in training_step
+    inference_outputs, _, scvi_loss = self.forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 282, in forward
+    return self.module(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 276, in forward
+    return _generic_forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 837, in _generic_forward
+    inference_outputs = module.inference(**inference_inputs, **inference_kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/_totalvae.py", line 491, in inference
+    qz, ql, latent, untran_latent = self.encoder(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/nn/_base_components.py", line 1029, in forward
+    q_z = Normal(qz_m, qz_v.sqrt())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/normal.py", line 56, in __init__
+    super(Normal, self).__init__(batch_shape, validate_args=validate_args)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/distribution.py", line 56, in __init__
+    raise ValueError(
+ValueError: Expected parameter loc (Tensor of shape (3735, 20)) of distribution Normal(loc: torch.Size([3735, 20]), scale: torch.Size([3735, 20])) to satisfy the constraint Real(), but found invalid values:
+tensor([[nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        ...,
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0',
+       grad_fn=<AddmmBackward0>)
+Epoch 2/254:   0%|▎                                                                                        | 1/254 [00:02<12:29,  2.96s/it, loss=1.27e+05, v_num=1]
+Global seed set to 0
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:53: LightningDeprecationWarning: pytorch_lightning.utilities.warnings.rank_zero_deprecation has been deprecated in v1.6 and will be removed in v1.8. Use the equivalent function from the pytorch_lightning.utilities.rank_zero module instead.
+  new_rank_zero_deprecation(
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:58: LightningDeprecationWarning: The `pytorch_lightning.loggers.base.rank_zero_experiment` is deprecated in v1.7 and will be removed in v1.9. Please use `pytorch_lightning.loggers.logger.rank_zero_experiment` instead.
+  return new_rank_zero_deprecation(*args, **kwargs)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Load 50p
+AnnData object with n_obs × n_vars = 39322 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+39322
+Merge RNA and ADT data
+AnnData object with n_obs × n_vars = 39322 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+    obsm: 'protein_expression'
+Train 50p model
+[34mINFO    [0m Using column names from columns of adata.obsm[1m[[0m[32m'protein_expression'[0m[1m][0m                                                                                        
+[34mINFO    [0m Found batches with missing protein expression                                                                                                              
+[34mINFO    [0m Computing empirical prior initialization for protein background.                                                                                           
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py:1892: PossibleUserWarning: The number of training batches (9) is smaller than the logging interval Trainer(log_every_n_steps=10). Set a lower value for log_every_n_steps if you want to see logs for the training epoch.
+  rank_zero_warn(
+Training:   0%|                                                                                                                            | 0/203 [00:00<?, ?it/s]Epoch 1/203:   0%|                                                                                                                         | 0/203 [00:00<?, ?it/s]/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Epoch 1/203:   0%|▌                                                                                                                | 1/203 [00:01<05:48,  1.73s/it]Epoch 1/203:   0%|▍                                                                                        | 1/203 [00:01<05:48,  1.73s/it, loss=1.05e+05, v_num=1]Epoch 2/203:   0%|▍                                                                                        | 1/203 [00:01<05:48,  1.73s/it, loss=1.05e+05, v_num=1]Epoch 2/203:   1%|▉                                                                                        | 2/203 [00:03<04:57,  1.48s/it, loss=1.05e+05, v_num=1]Epoch 2/203:   1%|▉                                                                                        | 2/203 [00:03<04:57,  1.48s/it, loss=6.66e+04, v_num=1]Epoch 3/203:   1%|▉                                                                                        | 2/203 [00:03<04:57,  1.48s/it, loss=6.66e+04, v_num=1]Traceback (most recent call last):
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 68, in <module>
+    run_totalvi(dataset)
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 56, in run_totalvi
+    model.train(batch_size=batch_size, lr=lr)#, adversarial_mixing = False, accelerator="cuda"
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/model/_totalvi.py", line 299, in train
+    return runner()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainrunner.py", line 82, in __call__
+    self.trainer.fit(self.training_plan, self.data_splitter)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainer.py", line 188, in fit
+    super().fit(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 696, in fit
+    self._call_and_handle_interrupt(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 650, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 735, in _fit_impl
+    results = self._run(model, ckpt_path=self.ckpt_path)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1166, in _run
+    results = self._run_stage()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1252, in _run_stage
+    return self._run_train()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1283, in _run_train
+    self.fit_loop.run()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/fit_loop.py", line 271, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 203, in advance
+    batch_output = self.batch_loop.run(kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/batch/training_batch_loop.py", line 87, in advance
+    outputs = self.optimizer_loop.run(optimizers, kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 201, in advance
+    result = self._run_optimization(kwargs, self._optimizers[self.optim_progress.optimizer_position])
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 248, in _run_optimization
+    self._optimizer_step(optimizer, opt_idx, kwargs.get("batch_idx", 0), closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 358, in _optimizer_step
+    self.trainer._call_lightning_module_hook(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1550, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/module.py", line 1705, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/optimizer.py", line 168, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, self._optimizer_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 216, in optimizer_step
+    return self.precision_plugin.optimizer_step(model, optimizer, opt_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 153, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 140, in wrapper
+    out = func(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 23, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/adam.py", line 183, in step
+    loss = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 138, in _wrap_closure
+    closure_result = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 146, in __call__
+    self._result = self.closure(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 132, in closure
+    step_output = self._step_fn()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 407, in _training_step
+    training_step_output = self.trainer._call_strategy_hook("training_step", *kwargs.values())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1704, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 358, in training_step
+    return self.model.training_step(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 559, in training_step
+    inference_outputs, _, scvi_loss = self.forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 282, in forward
+    return self.module(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 276, in forward
+    return _generic_forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 837, in _generic_forward
+    inference_outputs = module.inference(**inference_inputs, **inference_kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/_totalvae.py", line 491, in inference
+    qz, ql, latent, untran_latent = self.encoder(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/nn/_base_components.py", line 1029, in forward
+    q_z = Normal(qz_m, qz_v.sqrt())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/normal.py", line 56, in __init__
+    super(Normal, self).__init__(batch_shape, validate_args=validate_args)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/distribution.py", line 56, in __init__
+    raise ValueError(
+ValueError: Expected parameter loc (Tensor of shape (4096, 20)) of distribution Normal(loc: torch.Size([4096, 20]), scale: torch.Size([4096, 20])) to satisfy the constraint Real(), but found invalid values:
+tensor([[nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        ...,
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0',
+       grad_fn=<AddmmBackward0>)
+Epoch 3/203:   1%|▉                                                                                        | 2/203 [00:04<07:05,  2.12s/it, loss=6.66e+04, v_num=1]
+Global seed set to 0
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:53: LightningDeprecationWarning: pytorch_lightning.utilities.warnings.rank_zero_deprecation has been deprecated in v1.6 and will be removed in v1.8. Use the equivalent function from the pytorch_lightning.utilities.rank_zero module instead.
+  new_rank_zero_deprecation(
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:58: LightningDeprecationWarning: The `pytorch_lightning.loggers.base.rank_zero_experiment` is deprecated in v1.7 and will be removed in v1.9. Please use `pytorch_lightning.loggers.logger.rank_zero_experiment` instead.
+  return new_rank_zero_deprecation(*args, **kwargs)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Load 60p
+AnnData object with n_obs × n_vars = 47184 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+47184
+Merge RNA and ADT data
+AnnData object with n_obs × n_vars = 47184 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+    obsm: 'protein_expression'
+Train 60p model
+[34mINFO    [0m Using column names from columns of adata.obsm[1m[[0m[32m'protein_expression'[0m[1m][0m                                                                                        
+[34mINFO    [0m Found batches with missing protein expression                                                                                                              
+[34mINFO    [0m Computing empirical prior initialization for protein background.                                                                                           
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Training:   0%|                                                                                                                            | 0/170 [00:00<?, ?it/s]Epoch 1/170:   0%|                                                                                                                         | 0/170 [00:00<?, ?it/s]/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Traceback (most recent call last):
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 68, in <module>
+    run_totalvi(dataset)
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 56, in run_totalvi
+    model.train(batch_size=batch_size, lr=lr)#, adversarial_mixing = False, accelerator="cuda"
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/model/_totalvi.py", line 299, in train
+    return runner()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainrunner.py", line 82, in __call__
+    self.trainer.fit(self.training_plan, self.data_splitter)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainer.py", line 188, in fit
+    super().fit(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 696, in fit
+    self._call_and_handle_interrupt(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 650, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 735, in _fit_impl
+    results = self._run(model, ckpt_path=self.ckpt_path)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1166, in _run
+    results = self._run_stage()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1252, in _run_stage
+    return self._run_train()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1283, in _run_train
+    self.fit_loop.run()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/fit_loop.py", line 271, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 203, in advance
+    batch_output = self.batch_loop.run(kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/batch/training_batch_loop.py", line 87, in advance
+    outputs = self.optimizer_loop.run(optimizers, kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 201, in advance
+    result = self._run_optimization(kwargs, self._optimizers[self.optim_progress.optimizer_position])
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 248, in _run_optimization
+    self._optimizer_step(optimizer, opt_idx, kwargs.get("batch_idx", 0), closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 358, in _optimizer_step
+    self.trainer._call_lightning_module_hook(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1550, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/module.py", line 1705, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/optimizer.py", line 168, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, self._optimizer_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 216, in optimizer_step
+    return self.precision_plugin.optimizer_step(model, optimizer, opt_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 153, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 140, in wrapper
+    out = func(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 23, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/adam.py", line 183, in step
+    loss = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 138, in _wrap_closure
+    closure_result = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 146, in __call__
+    self._result = self.closure(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 132, in closure
+    step_output = self._step_fn()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 407, in _training_step
+    training_step_output = self.trainer._call_strategy_hook("training_step", *kwargs.values())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1704, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 358, in training_step
+    return self.model.training_step(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 559, in training_step
+    inference_outputs, _, scvi_loss = self.forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 282, in forward
+    return self.module(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 276, in forward
+    return _generic_forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 837, in _generic_forward
+    inference_outputs = module.inference(**inference_inputs, **inference_kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/_totalvae.py", line 491, in inference
+    qz, ql, latent, untran_latent = self.encoder(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/nn/_base_components.py", line 1029, in forward
+    q_z = Normal(qz_m, qz_v.sqrt())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/normal.py", line 56, in __init__
+    super(Normal, self).__init__(batch_shape, validate_args=validate_args)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/distribution.py", line 56, in __init__
+    raise ValueError(
+ValueError: Expected parameter loc (Tensor of shape (1506, 20)) of distribution Normal(loc: torch.Size([1506, 20]), scale: torch.Size([1506, 20])) to satisfy the constraint Real(), but found invalid values:
+tensor([[nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        ...,
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0',
+       grad_fn=<AddmmBackward0>)
+Epoch 1/170:   0%|                                                                                                                         | 0/170 [00:02<?, ?it/s]
+Global seed set to 0
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:53: LightningDeprecationWarning: pytorch_lightning.utilities.warnings.rank_zero_deprecation has been deprecated in v1.6 and will be removed in v1.8. Use the equivalent function from the pytorch_lightning.utilities.rank_zero module instead.
+  new_rank_zero_deprecation(
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:58: LightningDeprecationWarning: The `pytorch_lightning.loggers.base.rank_zero_experiment` is deprecated in v1.7 and will be removed in v1.9. Please use `pytorch_lightning.loggers.logger.rank_zero_experiment` instead.
+  return new_rank_zero_deprecation(*args, **kwargs)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Load 70p
+AnnData object with n_obs × n_vars = 55050 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+55050
+Merge RNA and ADT data
+AnnData object with n_obs × n_vars = 55050 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+    obsm: 'protein_expression'
+Train 70p model
+[34mINFO    [0m Using column names from columns of adata.obsm[1m[[0m[32m'protein_expression'[0m[1m][0m                                                                                        
+[34mINFO    [0m Found batches with missing protein expression                                                                                                              
+[34mINFO    [0m Computing empirical prior initialization for protein background.                                                                                           
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Training:   0%|                                                                                                                            | 0/145 [00:00<?, ?it/s]Epoch 1/145:   0%|                                                                                                                         | 0/145 [00:00<?, ?it/s]/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Epoch 1/145:   1%|▊                                                                                                                | 1/145 [00:02<05:31,  2.31s/it]Epoch 1/145:   1%|▌                                                                                        | 1/145 [00:02<05:31,  2.31s/it, loss=5.72e+04, v_num=1]Epoch 2/145:   1%|▌                                                                                        | 1/145 [00:02<05:31,  2.31s/it, loss=5.72e+04, v_num=1]Traceback (most recent call last):
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 68, in <module>
+    run_totalvi(dataset)
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 56, in run_totalvi
+    model.train(batch_size=batch_size, lr=lr)#, adversarial_mixing = False, accelerator="cuda"
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/model/_totalvi.py", line 299, in train
+    return runner()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainrunner.py", line 82, in __call__
+    self.trainer.fit(self.training_plan, self.data_splitter)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainer.py", line 188, in fit
+    super().fit(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 696, in fit
+    self._call_and_handle_interrupt(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 650, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 735, in _fit_impl
+    results = self._run(model, ckpt_path=self.ckpt_path)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1166, in _run
+    results = self._run_stage()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1252, in _run_stage
+    return self._run_train()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1283, in _run_train
+    self.fit_loop.run()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/fit_loop.py", line 271, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 203, in advance
+    batch_output = self.batch_loop.run(kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/batch/training_batch_loop.py", line 87, in advance
+    outputs = self.optimizer_loop.run(optimizers, kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 201, in advance
+    result = self._run_optimization(kwargs, self._optimizers[self.optim_progress.optimizer_position])
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 248, in _run_optimization
+    self._optimizer_step(optimizer, opt_idx, kwargs.get("batch_idx", 0), closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 358, in _optimizer_step
+    self.trainer._call_lightning_module_hook(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1550, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/module.py", line 1705, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/optimizer.py", line 168, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, self._optimizer_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 216, in optimizer_step
+    return self.precision_plugin.optimizer_step(model, optimizer, opt_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 153, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 140, in wrapper
+    out = func(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 23, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/adam.py", line 183, in step
+    loss = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 138, in _wrap_closure
+    closure_result = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 146, in __call__
+    self._result = self.closure(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 132, in closure
+    step_output = self._step_fn()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 407, in _training_step
+    training_step_output = self.trainer._call_strategy_hook("training_step", *kwargs.values())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1704, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 358, in training_step
+    return self.model.training_step(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 559, in training_step
+    inference_outputs, _, scvi_loss = self.forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 282, in forward
+    return self.module(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 276, in forward
+    return _generic_forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 837, in _generic_forward
+    inference_outputs = module.inference(**inference_inputs, **inference_kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/_totalvae.py", line 491, in inference
+    qz, ql, latent, untran_latent = self.encoder(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/nn/_base_components.py", line 1029, in forward
+    q_z = Normal(qz_m, qz_v.sqrt())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/normal.py", line 56, in __init__
+    super(Normal, self).__init__(batch_shape, validate_args=validate_args)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/distribution.py", line 56, in __init__
+    raise ValueError(
+ValueError: Expected parameter loc (Tensor of shape (4096, 20)) of distribution Normal(loc: torch.Size([4096, 20]), scale: torch.Size([4096, 20])) to satisfy the constraint Real(), but found invalid values:
+tensor([[nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        ...,
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0',
+       grad_fn=<AddmmBackward0>)
+Epoch 2/145:   1%|▌                                                                                        | 1/145 [00:04<10:42,  4.46s/it, loss=5.72e+04, v_num=1]
+Global seed set to 0
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:53: LightningDeprecationWarning: pytorch_lightning.utilities.warnings.rank_zero_deprecation has been deprecated in v1.6 and will be removed in v1.8. Use the equivalent function from the pytorch_lightning.utilities.rank_zero module instead.
+  new_rank_zero_deprecation(
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:58: LightningDeprecationWarning: The `pytorch_lightning.loggers.base.rank_zero_experiment` is deprecated in v1.7 and will be removed in v1.9. Please use `pytorch_lightning.loggers.logger.rank_zero_experiment` instead.
+  return new_rank_zero_deprecation(*args, **kwargs)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Load 80p
+AnnData object with n_obs × n_vars = 62916 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+62916
+Merge RNA and ADT data
+AnnData object with n_obs × n_vars = 62916 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+    obsm: 'protein_expression'
+Train 80p model
+[34mINFO    [0m Using column names from columns of adata.obsm[1m[[0m[32m'protein_expression'[0m[1m][0m                                                                                        
+[34mINFO    [0m Found batches with missing protein expression                                                                                                              
+[34mINFO    [0m Computing empirical prior initialization for protein background.                                                                                           
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Training:   0%|                                                                                                                            | 0/127 [00:00<?, ?it/s]Epoch 1/127:   0%|                                                                                                                         | 0/127 [00:00<?, ?it/s]/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Epoch 1/127:   1%|▉                                                                                                                | 1/127 [00:02<05:22,  2.56s/it]Epoch 1/127:   1%|▋                                                                                        | 1/127 [00:02<05:22,  2.56s/it, loss=5.91e+04, v_num=1]Epoch 2/127:   1%|▋                                                                                        | 1/127 [00:02<05:22,  2.56s/it, loss=5.91e+04, v_num=1]Epoch 2/127:   2%|█▍                                                                                       | 2/127 [00:04<04:48,  2.31s/it, loss=5.91e+04, v_num=1]Epoch 2/127:   2%|█▍                                                                                       | 2/127 [00:04<04:48,  2.31s/it, loss=1.79e+04, v_num=1]Epoch 3/127:   2%|█▍                                                                                       | 2/127 [00:04<04:48,  2.31s/it, loss=1.79e+04, v_num=1]Epoch 3/127:   2%|██                                                                                       | 3/127 [00:06<04:37,  2.24s/it, loss=1.79e+04, v_num=1]Epoch 3/127:   2%|██                                                                                       | 3/127 [00:06<04:37,  2.24s/it, loss=7.51e+03, v_num=1]Epoch 3/127:   2%|██                                                                                       | 3/127 [00:06<04:42,  2.28s/it, loss=7.51e+03, v_num=1]
+Monitored metric elbo_validation = nan is not finite. Previous best value was 291839104.000. Signaling Trainer to stop.
+Get 80p result
+Global seed set to 0
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:53: LightningDeprecationWarning: pytorch_lightning.utilities.warnings.rank_zero_deprecation has been deprecated in v1.6 and will be removed in v1.8. Use the equivalent function from the pytorch_lightning.utilities.rank_zero module instead.
+  new_rank_zero_deprecation(
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:58: LightningDeprecationWarning: The `pytorch_lightning.loggers.base.rank_zero_experiment` is deprecated in v1.7 and will be removed in v1.9. Please use `pytorch_lightning.loggers.logger.rank_zero_experiment` instead.
+  return new_rank_zero_deprecation(*args, **kwargs)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Load 90p
+AnnData object with n_obs × n_vars = 70781 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+70781
+Merge RNA and ADT data
+AnnData object with n_obs × n_vars = 70781 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+    obsm: 'protein_expression'
+Train 90p model
+[34mINFO    [0m Using column names from columns of adata.obsm[1m[[0m[32m'protein_expression'[0m[1m][0m                                                                                        
+[34mINFO    [0m Found batches with missing protein expression                                                                                                              
+[34mINFO    [0m Computing empirical prior initialization for protein background.                                                                                           
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Training:   0%|                                                                                                                            | 0/113 [00:00<?, ?it/s]Epoch 1/113:   0%|                                                                                                                         | 0/113 [00:00<?, ?it/s]/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Traceback (most recent call last):
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 68, in <module>
+    run_totalvi(dataset)
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 56, in run_totalvi
+    model.train(batch_size=batch_size, lr=lr)#, adversarial_mixing = False, accelerator="cuda"
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/model/_totalvi.py", line 299, in train
+    return runner()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainrunner.py", line 82, in __call__
+    self.trainer.fit(self.training_plan, self.data_splitter)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainer.py", line 188, in fit
+    super().fit(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 696, in fit
+    self._call_and_handle_interrupt(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 650, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 735, in _fit_impl
+    results = self._run(model, ckpt_path=self.ckpt_path)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1166, in _run
+    results = self._run_stage()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1252, in _run_stage
+    return self._run_train()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1283, in _run_train
+    self.fit_loop.run()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/fit_loop.py", line 271, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 203, in advance
+    batch_output = self.batch_loop.run(kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/batch/training_batch_loop.py", line 87, in advance
+    outputs = self.optimizer_loop.run(optimizers, kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 201, in advance
+    result = self._run_optimization(kwargs, self._optimizers[self.optim_progress.optimizer_position])
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 248, in _run_optimization
+    self._optimizer_step(optimizer, opt_idx, kwargs.get("batch_idx", 0), closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 358, in _optimizer_step
+    self.trainer._call_lightning_module_hook(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1550, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/module.py", line 1705, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/optimizer.py", line 168, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, self._optimizer_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 216, in optimizer_step
+    return self.precision_plugin.optimizer_step(model, optimizer, opt_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 153, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 140, in wrapper
+    out = func(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 23, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/adam.py", line 183, in step
+    loss = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 138, in _wrap_closure
+    closure_result = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 146, in __call__
+    self._result = self.closure(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 132, in closure
+    step_output = self._step_fn()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 407, in _training_step
+    training_step_output = self.trainer._call_strategy_hook("training_step", *kwargs.values())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1704, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 358, in training_step
+    return self.model.training_step(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 559, in training_step
+    inference_outputs, _, scvi_loss = self.forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 282, in forward
+    return self.module(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 276, in forward
+    return _generic_forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 837, in _generic_forward
+    inference_outputs = module.inference(**inference_inputs, **inference_kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/_totalvae.py", line 491, in inference
+    qz, ql, latent, untran_latent = self.encoder(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/nn/_base_components.py", line 1029, in forward
+    q_z = Normal(qz_m, qz_v.sqrt())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/normal.py", line 56, in __init__
+    super(Normal, self).__init__(batch_shape, validate_args=validate_args)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/distribution.py", line 56, in __init__
+    raise ValueError(
+ValueError: Expected parameter loc (Tensor of shape (4096, 20)) of distribution Normal(loc: torch.Size([4096, 20]), scale: torch.Size([4096, 20])) to satisfy the constraint Real(), but found invalid values:
+tensor([[nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        ...,
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0',
+       grad_fn=<AddmmBackward0>)
+Epoch 1/113:   0%|                                                                                                                         | 0/113 [00:02<?, ?it/s]
+Global seed set to 0
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:53: LightningDeprecationWarning: pytorch_lightning.utilities.warnings.rank_zero_deprecation has been deprecated in v1.6 and will be removed in v1.8. Use the equivalent function from the pytorch_lightning.utilities.rank_zero module instead.
+  new_rank_zero_deprecation(
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/utilities/warnings.py:58: LightningDeprecationWarning: The `pytorch_lightning.loggers.base.rank_zero_experiment` is deprecated in v1.7 and will be removed in v1.9. Please use `pytorch_lightning.loggers.logger.rank_zero_experiment` instead.
+  return new_rank_zero_deprecation(*args, **kwargs)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Load 100p
+AnnData object with n_obs × n_vars = 78651 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+78651
+Merge RNA and ADT data
+AnnData object with n_obs × n_vars = 78651 × 13953
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'celltype', 'nCount_ADT', 'nFeature_ADT', 'RNA_snn_res.2', 'seurat_clusters', 'RNA_clusters', 'adt_snn_res.2', 'ADT_clusters', 'clip_snn_res.2', 'CLIP_clusters', 'batch', 'RNA.weight', 'ADT.weight'
+    var: 'features'
+    obsm: 'protein_expression'
+Train 100p model
+[34mINFO    [0m Using column names from columns of adata.obsm[1m[[0m[32m'protein_expression'[0m[1m][0m                                                                                        
+[34mINFO    [0m Found batches with missing protein expression                                                                                                              
+[34mINFO    [0m Computing empirical prior initialization for protein background.                                                                                           
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/multiprocessing/popen_fork.py:66: RuntimeWarning: os.fork() was called. os.fork() is incompatible with multithreaded code, and JAX is multithreaded, so this will likely lead to a deadlock.
+  self.pid = os.fork()
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Training:   0%|                                                                                                                            | 0/102 [00:00<?, ?it/s]Epoch 1/102:   0%|                                                                                                                         | 0/102 [00:00<?, ?it/s]/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/abc.py:98: FutureWarning: SparseDataset is deprecated and will be removed in late 2024. It has been replaced by the public classes CSRDataset and CSCDataset.
+
+For instance checks, use `isinstance(X, (anndata.experimental.CSRDataset, anndata.experimental.CSCDataset))` instead.
+
+For creation, use `anndata.experimental.sparse_dataset(X)` instead.
+
+  return _abc_instancecheck(cls, instance)
+Traceback (most recent call last):
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 68, in <module>
+    run_totalvi(dataset)
+  File "/hpc/group/jilab/changxin/project/fundation_model_multiome/clip/MultiomeBenchmarking/code/Integration/pipeline/Horizontal/RNA_Protein/resource/scripts/totalVI/totalVI.py", line 56, in run_totalvi
+    model.train(batch_size=batch_size, lr=lr)#, adversarial_mixing = False, accelerator="cuda"
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/model/_totalvi.py", line 299, in train
+    return runner()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainrunner.py", line 82, in __call__
+    self.trainer.fit(self.training_plan, self.data_splitter)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainer.py", line 188, in fit
+    super().fit(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 696, in fit
+    self._call_and_handle_interrupt(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 650, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 735, in _fit_impl
+    results = self._run(model, ckpt_path=self.ckpt_path)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1166, in _run
+    results = self._run_stage()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1252, in _run_stage
+    return self._run_train()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1283, in _run_train
+    self.fit_loop.run()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/fit_loop.py", line 271, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 203, in advance
+    batch_output = self.batch_loop.run(kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/batch/training_batch_loop.py", line 87, in advance
+    outputs = self.optimizer_loop.run(optimizers, kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 200, in run
+    self.advance(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 201, in advance
+    result = self._run_optimization(kwargs, self._optimizers[self.optim_progress.optimizer_position])
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 248, in _run_optimization
+    self._optimizer_step(optimizer, opt_idx, kwargs.get("batch_idx", 0), closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 358, in _optimizer_step
+    self.trainer._call_lightning_module_hook(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1550, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/module.py", line 1705, in optimizer_step
+    optimizer.step(closure=optimizer_closure)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/core/optimizer.py", line 168, in step
+    step_output = self._strategy.optimizer_step(self._optimizer, self._optimizer_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 216, in optimizer_step
+    return self.precision_plugin.optimizer_step(model, optimizer, opt_idx, closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 153, in optimizer_step
+    return optimizer.step(closure=closure, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 140, in wrapper
+    out = func(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/optimizer.py", line 23, in _use_grad
+    ret = func(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/optim/adam.py", line 183, in step
+    loss = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/plugins/precision/precision_plugin.py", line 138, in _wrap_closure
+    closure_result = closure()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 146, in __call__
+    self._result = self.closure(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 132, in closure
+    step_output = self._step_fn()
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/loops/optimization/optimizer_loop.py", line 407, in _training_step
+    training_step_output = self.trainer._call_strategy_hook("training_step", *kwargs.values())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1704, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/pytorch_lightning/strategies/strategy.py", line 358, in training_step
+    return self.model.training_step(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 559, in training_step
+    inference_outputs, _, scvi_loss = self.forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/train/_trainingplans.py", line 282, in forward
+    return self.module(*args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 276, in forward
+    return _generic_forward(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_base_module.py", line 837, in _generic_forward
+    inference_outputs = module.inference(**inference_inputs, **inference_kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/base/_decorators.py", line 33, in auto_transfer_args
+    return fn(self, *args, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/module/_totalvae.py", line 491, in inference
+    qz, ql, latent, untran_latent = self.encoder(
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1194, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/scvi/nn/_base_components.py", line 1029, in forward
+    q_z = Normal(qz_m, qz_v.sqrt())
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/normal.py", line 56, in __init__
+    super(Normal, self).__init__(batch_shape, validate_args=validate_args)
+  File "/hpc/group/jilab/changxin/miniconda3/envs/mira-env/lib/python3.9/site-packages/torch/distributions/distribution.py", line 56, in __init__
+    raise ValueError(
+ValueError: Expected parameter loc (Tensor of shape (4096, 20)) of distribution Normal(loc: torch.Size([4096, 20]), scale: torch.Size([4096, 20])) to satisfy the constraint Real(), but found invalid values:
+tensor([[nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        ...,
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan],
+        [nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0',
+       grad_fn=<AddmmBackward0>)
+Epoch 1/102:   0%|                                                                                                                         | 0/102 [00:03<?, ?it/s]

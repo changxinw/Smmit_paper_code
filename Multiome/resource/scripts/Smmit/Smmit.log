@@ -1,0 +1,1818 @@
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "10p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  PLCB1, TNFAIP3, BACH2, CD247, AFF3, CD69, ANXA1, BCL2, PDE4D, CD96 
+	   IL32, INPP4B, SAT1, CCL5, IL7R, THEMIS, NAMPT, ADGRE5, GNLY, TGFBR3 
+	   HLA-DRA, TOX, NKG7, NCALD, ANK3, CAMK4, PLXDC2, LRMDA, ARHGAP24, KCNQ5 
+Negative:  SLC4A1, SOX6, ANK1, SPTA1, SNCA, SLC25A37, SPTB, CR1L, HEMGN, HBM 
+	   ALAS2, RHAG, CA2, GYPB, CA1, HBD, RHCE, HMBS, BLVRB, AHSP 
+	   TSPAN5, TLCD4, HBA1, TFRC, SLC22A23, EPB42, HBA2, TLN2, OSBP2, GYPA 
+PC_ 2 
+Positive:  BACH2, CD69, RORA, CD247, IL32, CD96, THEMIS, CAMK4, INPP4B, CCL5 
+	   IL7R, TGFBR3, GNLY, NCALD, NKG7, TOX, ANK3, LINC01934, LTB, PRF1 
+	   BCL2, IKZF2, EBF1, PPP2R2B, KCNQ5, LEF1, NR3C2, A2M, PAX5, IGHM 
+Negative:  VCAN, NAMPT, FCN1, PLXDC2, SLC8A1, DMXL2, IRAK3, RBM47, LRMDA, LRRK2 
+	   FGD4, SLC11A1, MCTP1, RAB31, ACSL1, TMTC2, SAT1, PLAUR, PID1, TYMP 
+	   CREB5, NEAT1, KYNU, EPB41L3, RTN1, MEGF9, CD86, LYZ, DYSF, RIN2 
+PC_ 3 
+Positive:  CD247, NKG7, CCL5, GNLY, RORA, IL32, TGFBR3, PRF1, NCALD, ID2 
+	   GZMH, TNFAIP3, CCL4, PPP2R2B, FGFBP2, GZMB, CD96, THEMIS, SPON2, IL7R 
+	   DUSP2, PIP4K2A, LINC01934, PDGFD, TOX, A2M, TRBC1, JUNB, MYOM2, CLIC3 
+Negative:  AFF3, EBF1, BANK1, PAX5, FCRL1, IGHM, RALGPS2, BACH2, TCF4, PCDH9 
+	   CDK14, KHDRBS2, COL19A1, MS4A1, PLEKHG1, OSBPL10, BLK, LINC00926, HLA-DRA, COBLL1 
+	   ADAM28, LIX1-AS1, LARGE1, KLHL14, HLA-DQA1, LINC01374, CCSER1, IGHD, ACSM3, MME 
+PC_ 4 
+Positive:  TMCC2, XPO7, TRIM58, TBCEL, UBE2H, BANK1, ARL4A, TCP11L2, ARHGAP42, SLC2A1 
+	   AC079804.3, FCRL1, BNIP3L, UBR2, FLACC1, COL19A1, MARCH8, FRMD4A, MS4A1, LPIN2 
+	   OSBPL10, RALGPS2, ACSL6, TENT5C, MARCH3, IGKC, WDR26, LINC00926, UBE2O, NRXN3 
+Negative:  MIR924HG, SLC25A21, NFIA, CDC42BPA, DIAPH3, NKAIN2, LTBP1, MBOAT2, TAFA2, FAM13A 
+	   CCDC26, ZNF385D, MEIS1, HIST1H3B, CENPF, PTH2R, MKI67, HIST1H1B, TOP2A, XACT 
+	   ERG, FHIT, CALN1, RRM2, HMGA2, CHRM3, ASPM, RYR3, CD36, MED12L 
+PC_ 5 
+Positive:  NKAIN2, MEIS1, CALN1, CHRM3, ERG, ZNF385D, AJ009632.2, DACH1, MED12L, ZNF521 
+	   PBX1, RNF220, PRKG1, ANGPT1, GPC5, LINC01122, MIR99AHG, CASC15, NAALADL2, TMCC2 
+	   LNCAROD, RAPGEF2, PLCB4, NEGR1, TFPI, PREX2, MAN1A1, TAFA2, TRIM58, AC023590.1 
+Negative:  BANK1, COL19A1, MS4A1, RALGPS2, FCRL1, NUSAP1, IGHM, OSBPL10, MKI67, CD83 
+	   TOP2A, HMGB2, ARHGAP24, LINC00926, PAX5, UBE2S, PRC1, LIX1-AS1, JUNB, HIST1H4C 
+	   TUBA1B, BLK, PLEKHG1, TPX2, LARGE1, MTSS1, AP002075.1, CA2, IGHD, CDK1 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Performing TF-IDF normalization
+Running SVD
+Scaling cell embeddings
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 8 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+13:51:46 UMAP embedding parameters a = 0.9922 b = 1.112
+13:51:47 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+13:51:48 Initializing from normalized Laplacian + noise (using irlba)
+13:51:49 Commencing optimization for 500 epochs, with 219630 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+13:51:58 Optimization finished
+Warning message:
+In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ATAC.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "20p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  PLCB1, JUN, TNFAIP3, BACH2, HDAC9, CD247, CD69, AFF3, ANXA1, SAT1 
+	   SAMSN1, MEF2C, BCL2, NAMPT, MARCH1, INPP4B, PDE4B, HLA-DRA, PDE4D, CCL5 
+	   IL32, PLXDC2, ARHGAP24, THEMIS, GNLY, NKG7, TGFBR3, TOX, TBXAS1, IL7R 
+Negative:  SLC4A1, SOX6, ANK1, SPTA1, SLC25A37, SNCA, CR1L, HEMGN, SPTB, HBM 
+	   CA1, RHAG, CA2, ALAS2, GYPB, HBD, AHSP, RHCE, BLVRB, TSPAN5 
+	   HBA1, SLC25A21, HMBS, EPB42, SLC22A23, TFRC, OSBP2, GYPA, HBA2, TLCD4 
+PC_ 2 
+Positive:  BACH2, CD247, CD69, IL32, THEMIS, CCL5, TGFBR3, INPP4B, CAMK4, IL7R 
+	   GNLY, NCALD, NKG7, TOX, PRF1, ANK3, IKZF2, BCL2, LINC01934, PPP2R2B 
+	   LTB, EBF1, LEF1, KCNQ5, A2M, GZMH, PAX5, NR3C2, TXK, HIST1H4C 
+Negative:  VCAN, PLXDC2, NAMPT, FCN1, IRAK3, RBM47, SLC8A1, DMXL2, LRMDA, LRRK2 
+	   FGD4, SLC11A1, RAB31, CSF3R, MCTP1, TBXAS1, ACSL1, SULF2, SAT1, PLAUR 
+	   NEAT1, TMTC2, MEGF9, PID1, TYMP, EPB41L3, RTN1, FAM49A, CREB5, CD86 
+PC_ 3 
+Positive:  CD247, NKG7, CCL5, GNLY, IL32, TGFBR3, PRF1, ID2, NCALD, CCL4 
+	   TNFAIP3, GZMH, THEMIS, PPP2R2B, SPON2, FGFBP2, IL7R, GZMB, DUSP2, JUNB 
+	   LINC01934, A2M, TRBC1, PIP4K2A, TOX, INPP4B, PDGFD, TXK, MYOM2, LINC00299 
+Negative:  AFF3, EBF1, BANK1, PAX5, RALGPS2, FCRL1, BACH2, IGHM, TCF4, KHDRBS2 
+	   CDK14, PCDH9, RUBCNL, COL19A1, MS4A1, NIBAN3, MEF2C, OSBPL10, PLEKHG1, HLA-DRA 
+	   BLK, LINC00926, COBLL1, SSBP2, LIX1-AS1, ADAM28, LINC01374, LARGE1, KLHL14, CD79B 
+PC_ 4 
+Positive:  MIR924HG, DIAPH3, SLC25A21, CDC42BPA, NFIA, CENPP, CDK6, NKAIN2, LTBP1, CENPF 
+	   MKI67, HIST1H3B, RRM2, MBOAT2, ATAD2, SMC4, TOP2A, HIST1H1B, ASPM, FAM13A 
+	   MEIS1, ZNF385D, ERG, NUSAP1, CCDC26, NSD2, PTH2R, HMGA2, TAFA2, XACT 
+Negative:  TMCC2, TRIM58, XPO7, TBCEL, UBE2H, TCP11L2, BNIP3L, ARHGAP42, NRXN3, TENT5C 
+	   FLACC1, ACSL6, SLC2A1, AC079804.3, WDR26, UBR2, TRAK2, MARCH3, MARCH8, ARL4A 
+	   ARHGEF12, BANK1, LPIN2, FRMD4A, UBE2O, RNF19A, NCOA4, FCRL1, FBXO30, CLIC2 
+PC_ 5 
+Positive:  NKAIN2, MEIS1, ERG, ZNF385D, CALN1, CHRM3, ANGPT1, PRKG1, MED12L, CASC15 
+	   AJ009632.2, RNF220, CDK6, PBX1, DACH1, MIR99AHG, GPC5, LINC01122, TAFA2, TFPI 
+	   NAALADL2, TMCC2, PRKG2, ATP8B4, RAPGEF2, LNCAROD, NEGR1, MAN1A1, ABCC4, TRIM58 
+Negative:  BANK1, MS4A1, FCRL1, COL19A1, OSBPL10, ARHGAP24, NUSAP1, RALGPS2, HMGB2, MKI67 
+	   MARCH1, LINC00926, TOP2A, LIX1-AS1, IGHM, CD83, UBE2S, PAX5, PRC1, MTSS1 
+	   IGHD, JUNB, BLK, TPX2, LARGE1, HIST1H4C, TUBA1B, TUBB, CDK1, CA2 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Performing TF-IDF normalization
+Running SVD
+Scaling cell embeddings
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 8 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+13:54:03 UMAP embedding parameters a = 0.9922 b = 1.112
+13:54:03 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+13:54:05 Initializing from normalized Laplacian + noise (using irlba)
+13:54:06 Commencing optimization for 200 epochs, with 448202 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+13:54:13 Optimization finished
+Warning message:
+In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ATAC.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "30p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD74, JUN, TNFAIP3, HDAC9, BACH2, AFF3, CD247, SAT1, CD69, ANXA1 
+	   MARCH1, BCL2, SAMSN1, TRPS1, NAMPT, PDE4B, PDE4D, HLA-DRA, ARHGAP24, INPP4B 
+	   CCL5, TBXAS1, IL32, PLXDC2, LRMDA, LRRK2, SLC8A1, THEMIS, FAM49A, GNLY 
+Negative:  SLC4A1, SOX6, ANK1, SPTA1, SLC25A37, SNCA, HEMGN, CR1L, SPTB, HBM 
+	   ALAS2, RHAG, CA2, CA1, GYPB, HBD, RHCE, BLVRB, AHSP, HBA1 
+	   TSPAN5, HMBS, EPB42, TFRC, SLC22A23, SLC25A21, GYPA, OSBP2, TLCD4, HBA2 
+PC_ 2 
+Positive:  BACH2, CD247, CD69, IL32, THEMIS, INPP4B, CCL5, CAMK4, IL7R, TGFBR3 
+	   GNLY, NCALD, NKG7, TOX, ANK3, BCL2, EBF1, PRF1, IKZF2, LINC01934 
+	   LTB, LEF1, KCNQ5, PPP2R2B, PAX5, NR3C2, A2M, IGHM, AFF3, TXK 
+Negative:  VCAN, PLXDC2, NAMPT, FCN1, DMXL2, IRAK3, SLC8A1, LRMDA, RBM47, LRRK2 
+	   FGD4, SLC11A1, RAB31, MCTP1, CSF3R, TBXAS1, SULF2, ACSL1, SAT1, TLR2 
+	   NEAT1, TMTC2, TYMP, PLAUR, EPB41L3, PID1, CPPED1, FAM49A, RTN1, MEGF9 
+PC_ 3 
+Positive:  AFF3, BANK1, EBF1, PAX5, RALGPS2, FCRL1, BACH2, IGHM, TCF4, CDK14 
+	   KHDRBS2, COL19A1, RUBCNL, MS4A1, PCDH9, OSBPL10, NIBAN3, CD74, PLEKHG1, BCL11A 
+	   HLA-DRA, SLC9A7, LINC00926, BLK, GNG7, COBLL1, ADAM28, LIX1-AS1, LARGE1, LINC01374 
+Negative:  CD247, NKG7, CCL5, GNLY, IL32, TGFBR3, PRF1, ID2, NCALD, THEMIS 
+	   TNFAIP3, GZMH, CCL4, PPP2R2B, IL7R, FGFBP2, SPON2, GZMB, LINC01934, DUSP2 
+	   A2M, PIP4K2A, TRBC1, TXK, INPP4B, TOX, JUNB, KLRB1, PDGFD, DTHD1 
+PC_ 4 
+Positive:  MIR924HG, SLC25A21, DIAPH3, CDC42BPA, NFIA, CENPP, LTBP1, NKAIN2, MBOAT2, CENPF 
+	   MKI67, BRIP1, FAM13A, HIST1H3B, ATAD2, TOP2A, HIST1H1B, ASPM, SMC4, CCDC26 
+	   RRM2, PTH2R, ERG, MEIS1, NUSAP1, FHIT, ZNF385D, HMGA2, CALN1, TAFA2 
+Negative:  TMCC2, XPO7, TRIM58, TBCEL, UBE2H, TCP11L2, NRXN3, SLC2A1, ARL4A, MARCH8 
+	   TENT5C, FLACC1, BNIP3L, WDR26, UBR2, ARHGAP42, TRAK2, CLIC2, PIM1, UBE2O 
+	   AC079804.3, NCOA4, LPIN2, ACSL6, MARCH3, CPEB4, BPGM, ARHGEF12, MKRN1, FRMD4A 
+PC_ 5 
+Positive:  NKAIN2, MEIS1, CALN1, DACH1, MED12L, CHRM3, MSRB3, ANGPT1, ZNF385D, ERG 
+	   AJ009632.2, RNF220, PRKG1, COL24A1, CASC15, MIR99AHG, LINC01122, PBX1, GPC5, NAALADL2 
+	   LNCAROD, NEGR1, LINC01478, TFPI, AC023590.1, FAM160A1, RAPGEF2, CUX2, TMCC2, ATP8B4 
+Negative:  BANK1, MS4A1, COL19A1, FCRL1, RALGPS2, OSBPL10, LINC00926, ARHGAP24, IGHM, PAX5 
+	   MARCH1, LIX1-AS1, CD83, MTSS1, HMGB2, NUSAP1, IGHD, TOP2A, BLK, MKI67 
+	   HIST1H4C, LARGE1, AC120193.1, JUNB, PLEKHG1, BACH2, PTPRK, UBE2S, EBF1, AP002075.1 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Performing TF-IDF normalization
+Running SVD
+Scaling cell embeddings
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 8 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+13:58:44 UMAP embedding parameters a = 0.9922 b = 1.112
+13:58:45 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+13:58:47 Initializing from normalized Laplacian + noise (using irlba)
+13:58:48 Commencing optimization for 200 epochs, with 676592 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+13:58:58 Optimization finished
+Warning message:
+In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ATAC.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "40p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  SLC4A1, SOX6, ANK1, SPTA1, SLC25A37, SNCA, HEMGN, CR1L, SPTB, HBM 
+	   ALAS2, CA2, CA1, RHAG, GYPB, HBD, RHCE, AHSP, BLVRB, TSPAN5 
+	   HMBS, HBA1, SLC25A21, TFRC, EPB42, SLC22A23, OSBP2, HBA2, GYPA, TLN2 
+Negative:  CD74, JUN, TNFAIP3, BACH2, AFF3, HDAC9, CD69, CD247, BCL2, SAT1 
+	   ANXA1, MEF2C, SAMSN1, MARCH1, PDE4B, INPP4B, CCL5, NAMPT, PDE4D, HLA-DRA 
+	   IL32, ARHGAP24, THEMIS, GNLY, TGFBR3, TOX, IL7R, NKG7, NCALD, PLXDC2 
+PC_ 2 
+Positive:  VCAN, PLXDC2, NAMPT, FCN1, DMXL2, SLC8A1, IRAK3, LRMDA, RBM47, LRRK2 
+	   FGD4, SLC11A1, MCTP1, RAB31, CSF3R, TBXAS1, SULF2, ACSL1, SAT1, PLAUR 
+	   PID1, TYMP, TMTC2, NEAT1, CPPED1, EPB41L3, FAM49A, MEGF9, CREB5, RTN1 
+Negative:  CD247, CD69, BACH2, IL32, CCL5, THEMIS, TGFBR3, IL7R, NKG7, GNLY 
+	   CAMK4, INPP4B, NCALD, TOX, PRF1, ANK3, LINC01934, IKZF2, BCL2, PPP2R2B 
+	   LTB, LEF1, A2M, HIST1H4C, EBF1, GZMH, NR3C2, KCNQ5, TRBC1, GZMB 
+PC_ 3 
+Positive:  CD247, NKG7, CCL5, GNLY, IL32, TGFBR3, ID2, PRF1, NCALD, TNFAIP3 
+	   THEMIS, GZMH, CCL4, PPP2R2B, IL7R, FGFBP2, SPON2, GZMB, DUSP2, LINC01934 
+	   A2M, PIP4K2A, TRBC1, JUNB, KLRB1, INPP4B, TOX, PDGFD, LINC00299, DTHD1 
+Negative:  AFF3, BANK1, EBF1, PAX5, RALGPS2, FCRL1, BACH2, TCF4, IGHM, KHDRBS2 
+	   CDK14, COL19A1, RUBCNL, MS4A1, PCDH9, MEF2C, NIBAN3, OSBPL10, BCL11A, PLEKHG1 
+	   CD74, HLA-DRA, COBLL1, LINC00926, BLK, ADAM28, LINC01374, LIX1-AS1, LARGE1, KLHL14 
+PC_ 4 
+Positive:  SLC25A21, DIAPH3, MIR924HG, NFIA, CDC42BPA, CENPF, CENPP, MKI67, LTBP1, TOP2A 
+	   ASPM, MBOAT2, SMC4, FAM13A, NUSAP1, RRM2, HIST1H3B, HIST1H1B, ATAD2, TUBB 
+	   CENPE, CCDC26, PRC1, CIT, TUBA1B, C21orf58, CD36, KIF15, PTH2R, KNL1 
+Negative:  TMCC2, TRIM58, XPO7, TBCEL, NRXN3, UBE2H, TCP11L2, ARL4A, FLACC1, BPGM 
+	   CLIC2, SLC2A1, BNIP3L, MARCH8, AC079804.3, ACSL6, LPIN2, WDR26, TRAK2, UBR2 
+	   ARHGAP42, UBE2O, TENT5C, NCOA4, CPEB4, ARHGEF12, MARCH3, FBXO30, PIM1, MKRN1 
+PC_ 5 
+Positive:  NKAIN2, MEIS1, DACH1, MED12L, CALN1, ERG, COL24A1, CHRM3, ZNF385D, ANGPT1 
+	   PRKG1, LINC01478, RNF220, FAM160A1, AJ009632.2, AC023590.1, CUX2, SCN9A, CASC15, MIR99AHG 
+	   LINC01122, PLXNA4, RHEX, NRP1, NEGR1, NAALADL2, PBX1, EPHB1, PTPRS, RUNX2 
+Negative:  BANK1, MS4A1, FCRL1, COL19A1, OSBPL10, RALGPS2, LINC00926, PAX5, IGHM, LIX1-AS1 
+	   ARHGAP24, LARGE1, CD83, PLEKHG1, BLK, IGHD, MTSS1, BACH2, MARCH1, AC120193.1 
+	   AP002075.1, PTPRK, EBF1, JUNB, IGKC, FCER2, STEAP1B, ADAM28, ST6GALNAC3, PALM2-AKAP2 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Performing TF-IDF normalization
+Running SVD
+Scaling cell embeddings
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 6 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:03:15 UMAP embedding parameters a = 0.9922 b = 1.112
+14:03:16 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:03:17 Initializing from normalized Laplacian + noise (using irlba)
+14:03:19 Commencing optimization for 200 epochs, with 906664 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:03:32 Optimization finished
+Warning message:
+In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ATAC.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "50p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD74, JUN, TNFAIP3, BACH2, HDAC9, AFF3, CD69, CD247, ANXA1, SAT1 
+	   MEF2C, BCL2, SAMSN1, MARCH1, PDE4B, HLA-DRB1, NAMPT, PDE4D, INPP4B, HLA-DRA 
+	   IL32, ARHGAP24, CCL5, THEMIS, GNLY, PLXDC2, TBXAS1, TGFBR3, NKG7, IL7R 
+Negative:  SLC4A1, SOX6, ANK1, SPTA1, SLC25A37, SNCA, HEMGN, SPTB, CR1L, HBM 
+	   CA2, ALAS2, CA1, RHAG, GYPB, HBD, RHCE, AHSP, BLVRB, TSPAN5 
+	   HMBS, HBA1, TFRC, SLC25A21, SLC22A23, OSBP2, EPB42, GYPA, TLCD4, HBA2 
+PC_ 2 
+Positive:  VCAN, PLXDC2, NAMPT, FCN1, DMXL2, SLC8A1, IRAK3, RBM47, LRMDA, LRRK2 
+	   FGD4, MCTP1, SLC11A1, RAB31, CSF3R, TBXAS1, ACSL1, SULF2, TLR2, CLEC7A 
+	   SAT1, PLAUR, TYMP, PID1, TMTC2, NEAT1, CPPED1, FAM49A, CREB5, RTN1 
+Negative:  CD247, CD69, BACH2, IL32, THEMIS, CCL5, TGFBR3, GNLY, NKG7, INPP4B 
+	   IL7R, NCALD, CAMK4, TOX, PRF1, ANK3, IKZF2, LINC01934, PPP2R2B, BCL2 
+	   EBF1, LTB, LEF1, KCNQ5, A2M, NR3C2, GZMH, HIST1H4C, PAX5, TRBC1 
+PC_ 3 
+Positive:  CD247, NKG7, CCL5, GNLY, IL32, TGFBR3, PRF1, ID2, NCALD, TNFAIP3 
+	   THEMIS, GZMH, CCL4, PPP2R2B, IL7R, FGFBP2, GZMB, SPON2, DUSP2, LINC01934 
+	   A2M, PIP4K2A, TRBC1, JUNB, INPP4B, KLRB1, TOX, PDGFD, LINC00299, DTHD1 
+Negative:  AFF3, BANK1, EBF1, PAX5, RALGPS2, FCRL1, BACH2, IGHM, TCF4, CDK14 
+	   KHDRBS2, RUBCNL, PCDH9, COL19A1, MS4A1, MEF2C, NIBAN3, OSBPL10, PLEKHG1, CD74 
+	   BCL11A, HLA-DRA, SLC9A7, COBLL1, LINC00926, BLK, ADAM28, SSBP2, LINC01374, LIX1-AS1 
+PC_ 4 
+Positive:  MIR924HG, DIAPH3, SLC25A21, NFIA, CDC42BPA, CENPP, LTBP1, CENPF, MBOAT2, MKI67 
+	   BRIP1, TOP2A, NKAIN2, ASPM, HIST1H3B, SMC4, RRM2, CCDC26, FAM13A, HIST1H1B 
+	   PTH2R, NUSAP1, HMGA2, FHIT, ZNF385D, TAFA2, MEIS1, ERG, CALN1, CD36 
+Negative:  TMCC2, TRIM58, XPO7, TBCEL, UBE2H, TCP11L2, ARL4A, NRXN3, TENT5C, FLACC1 
+	   MARCH8, BNIP3L, ARHGAP42, SLC2A1, TRAK2, UBR2, AC079804.3, WDR26, ACSL6, UBE2O 
+	   LPIN2, PIM1, CLIC2, FRMD4A, NCOA4, ARHGEF12, MKRN1, CPEB4, MARCH3, RNF19A 
+PC_ 5 
+Positive:  BANK1, MS4A1, COL19A1, FCRL1, OSBPL10, RALGPS2, LINC00926, ARHGAP24, IGHM, LIX1-AS1 
+	   PAX5, CD83, MTSS1, BLK, IGHD, MARCH1, LARGE1, PLEKHG1, AC120193.1, AP002075.1 
+	   PTPRK, HMGB2, FCRL2, NUSAP1, MKI67, HIST1H4C, JUNB, EBF1, TOP2A, BACH2 
+Negative:  NKAIN2, MEIS1, DACH1, CALN1, MED12L, ERG, CHRM3, ZNF385D, ANGPT1, PRKG1 
+	   COL24A1, RNF220, AJ009632.2, CASC15, LINC01122, MIR99AHG, LINC01478, FAM160A1, AC023590.1, CUX2 
+	   PBX1, NEGR1, NAALADL2, PLXNA4, RHEX, LNCAROD, NRP1, GPC5, RUNX2, PTPRS 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Performing TF-IDF normalization
+Running SVD
+Scaling cell embeddings
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 6 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:09:56 UMAP embedding parameters a = 0.9922 b = 1.112
+14:09:57 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:09:58 Initializing from normalized Laplacian + noise (using irlba)
+14:09:59 Commencing optimization for 200 epochs, with 1136032 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:10:13 Optimization finished
+Warning message:
+In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ATAC.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "60p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD74, PLCB1, JUN, TNFAIP3, BACH2, HDAC9, AFF3, CD247, CD69, ANXA1 
+	   SAT1, MEF2C, MARCH1, SAMSN1, BCL2, TRPS1, HLA-DRB1, PDE4B, NAMPT, HLA-DRA 
+	   ARHGAP24, PDE4D, INPP4B, CCL5, IL32, THEMIS, PLXDC2, GNLY, FAM49A, TGFBR3 
+Negative:  SLC4A1, SOX6, ANK1, SPTA1, SLC25A37, SNCA, HEMGN, CR1L, SPTB, HBM 
+	   ALAS2, CA2, RHAG, CA1, GYPB, HBD, RHCE, BLVRB, AHSP, HMBS 
+	   TSPAN5, HBA1, SLC25A21, TFRC, EPB42, SLC22A23, OSBP2, HBA2, GYPA, TLCD4 
+PC_ 2 
+Positive:  VCAN, PLXDC2, NAMPT, FCN1, DMXL2, IRAK3, SLC8A1, RBM47, LRMDA, LRRK2 
+	   FGD4, SLC11A1, MCTP1, RAB31, CSF3R, TBXAS1, SULF2, ACSL1, TLR2, CLEC7A 
+	   SAT1, TMTC2, PLAUR, PID1, TYMP, KYNU, CPPED1, CREB5, NEAT1, EPB41L3 
+Negative:  CD247, CD69, BACH2, IL32, CCL5, THEMIS, TGFBR3, GNLY, NKG7, PYHIN1 
+	   INPP4B, IL7R, CAMK4, NCALD, TOX, PRF1, ANK3, LINC01934, IKZF2, PPP2R2B 
+	   BCL2, LTB, LEF1, A2M, KCNQ5, GZMH, EBF1, TXK, NR3C2, HIST1H4C 
+PC_ 3 
+Positive:  AFF3, BANK1, EBF1, PAX5, RALGPS2, FCRL1, BACH2, TCF4, IGHM, KHDRBS2 
+	   CDK14, RUBCNL, COL19A1, MS4A1, PCDH9, MEF2C, NIBAN3, OSBPL10, PLEKHG1, BCL11A 
+	   CD74, HLA-DRA, SLC9A7, LINC00926, COBLL1, GNG7, BLK, ADAM28, LINC01374, LIX1-AS1 
+Negative:  CD247, NKG7, CCL5, GNLY, IL32, TGFBR3, PRF1, ID2, NCALD, PYHIN1 
+	   TNFAIP3, GZMH, THEMIS, CCL4, PPP2R2B, GZMB, IL7R, FGFBP2, SPON2, DUSP2 
+	   PIP4K2A, LINC01934, A2M, TRBC1, JUNB, TOX, KLRB1, TXK, PDGFD, INPP4B 
+PC_ 4 
+Positive:  MIR924HG, SLC25A21, DIAPH3, NFIA, CDC42BPA, KIAA1211, CENPP, LTBP1, CENPF, MBOAT2 
+	   MKI67, NKAIN2, FAM13A, BRIP1, HIST1H3B, ASPM, TOP2A, CCDC26, RRM2, SMC4 
+	   HIST1H1B, ATAD2, PTH2R, NUSAP1, HMGA2, ZNF385D, LINC01572, MEIS1, FHIT, TAFA2 
+Negative:  TMCC2, TRIM58, XPO7, UBE2H, TBCEL, NRXN3, TCP11L2, FLACC1, ARL4A, SLC2A1 
+	   BNIP3L, TENT5C, MARCH8, AC079804.3, WDR26, LPIN2, UBR2, CLIC2, UBE2O, BPGM 
+	   ARHGAP42, TRAK2, MARCH3, NCOA4, ACSL6, PIM1, ARHGEF12, MKRN1, CPEB4, FRMD4A 
+PC_ 5 
+Positive:  NKAIN2, MEIS1, DACH1, CALN1, MED12L, CHRM3, ZNF385D, ERG, ANGPT1, PRKG1 
+	   AJ009632.2, RNF220, LINC01122, COL24A1, CASC15, MIR99AHG, PBX1, LINC01478, FAM160A1, AC023590.1 
+	   SCN9A, NEGR1, NAALADL2, CUX2, PLXNA4, LNCAROD, GPC5, TFPI, RHEX, NRP1 
+Negative:  BANK1, MS4A1, FCRL1, COL19A1, OSBPL10, RALGPS2, LINC00926, PAX5, IGHM, ARHGAP24 
+	   LIX1-AS1, CD83, BLK, LARGE1, MTSS1, MARCH1, IGHD, PLEKHG1, HMGB2, AC120193.1 
+	   EBF1, NUSAP1, BACH2, AP002075.1, HIST1H4C, PTPRK, MKI67, FCRL2, TOP2A, JUNB 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Performing TF-IDF normalization
+Running SVD
+Scaling cell embeddings
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 6 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:16:12 UMAP embedding parameters a = 0.9922 b = 1.112
+14:16:13 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:16:14 Initializing from normalized Laplacian + noise (using irlba)
+14:16:16 Commencing optimization for 200 epochs, with 1368876 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:16:32 Optimization finished
+Warning message:
+In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ATAC.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "70p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD74, PLCB1, JUN, TNFAIP3, BACH2, HDAC9, AFF3, CD69, CD247, ANXA1 
+	   SAT1, MEF2C, SAMSN1, MARCH1, HLA-DRB1, BCL2, PDE4B, NAMPT, PDE4D, ARHGAP24 
+	   HLA-DRA, INPP4B, IL32, ADGRE5, THEMIS, PLXDC2, CCL5, GNLY, FAM49A, TGFBR3 
+Negative:  SLC4A1, SOX6, ANK1, SPTA1, SLC25A37, SNCA, HEMGN, CR1L, SPTB, HBM 
+	   CA2, ALAS2, CA1, RHAG, GYPB, HBD, RHCE, AHSP, BLVRB, TSPAN5 
+	   HBA1, HMBS, SLC25A21, TFRC, OSBP2, EPB42, SLC22A23, HBA2, TLCD4, GYPA 
+PC_ 2 
+Positive:  CD247, BACH2, CD69, IL32, THEMIS, CCL5, TGFBR3, INPP4B, IL7R, CAMK4 
+	   GNLY, NKG7, NCALD, TOX, PRF1, ANK3, IKZF2, LINC01934, BCL2, EBF1 
+	   PPP2R2B, LTB, LEF1, KCNQ5, A2M, NR3C2, PAX5, GZMH, HIST1H4C, TPD52 
+Negative:  VCAN, PLXDC2, NAMPT, FCN1, DMXL2, IRAK3, SLC8A1, LRMDA, RBM47, LRRK2 
+	   FGD4, SLC11A1, MCTP1, RAB31, CSF3R, TBXAS1, SULF2, ACSL1, SAT1, PLAUR 
+	   PID1, NEAT1, TMTC2, CPPED1, TYMP, KYNU, EPB41L3, FAM49A, CREB5, RTN1 
+PC_ 3 
+Positive:  AFF3, BANK1, EBF1, PAX5, RALGPS2, FCRL1, BACH2, IGHM, TCF4, KHDRBS2 
+	   CDK14, COL19A1, RUBCNL, MS4A1, PCDH9, MEF2C, OSBPL10, NIBAN3, PLEKHG1, CD74 
+	   BCL11A, HLA-DRA, LINC00926, BLK, GNG7, COBLL1, ADAM28, LIX1-AS1, LARGE1, LINC01374 
+Negative:  CD247, NKG7, CCL5, GNLY, IL32, TGFBR3, PRF1, ID2, NCALD, TNFAIP3 
+	   THEMIS, GZMH, CCL4, PPP2R2B, IL7R, GZMB, FGFBP2, SPON2, DUSP2, LINC01934 
+	   A2M, TRBC1, PIP4K2A, TOX, INPP4B, JUNB, KLRB1, PDGFD, LINC00299, MYOM2 
+PC_ 4 
+Positive:  TMCC2, TRIM58, XPO7, TBCEL, UBE2H, TCP11L2, NRXN3, ARL4A, FLACC1, BNIP3L 
+	   SLC2A1, MARCH8, TENT5C, ACSL6, TRAK2, ARHGAP42, AC079804.3, UBR2, WDR26, LPIN2 
+	   UBE2O, BPGM, NCOA4, MKRN1, MARCH3, CPEB4, PIM1, CLIC2, BANK1, ARHGEF12 
+Negative:  MIR924HG, DIAPH3, SLC25A21, CDC42BPA, NFIA, NKAIN2, CENPP, LTBP1, MBOAT2, CENPF 
+	   MEIS1, ZNF385D, BRIP1, FAM13A, ERG, MKI67, CCDC26, ASPM, TOP2A, HMGA2 
+	   SMC4, PTH2R, HIST1H3B, RRM2, ATAD2, CALN1, FHIT, TAFA2, HIST1H1B, MSRB3 
+PC_ 5 
+Positive:  NKAIN2, MEIS1, CALN1, DACH1, MED12L, MSRB3, CHRM3, ERG, ZNF385D, ANGPT1 
+	   PRKG1, RNF220, AJ009632.2, COL24A1, MIR99AHG, LINC01122, CASC15, PBX1, LINC01478, AC023590.1 
+	   FAM160A1, SCN9A, CUX2, NAALADL2, GPC5, NEGR1, PLXNA4, LNCAROD, NRP1, TMCC2 
+Negative:  BANK1, FCRL1, MS4A1, COL19A1, OSBPL10, RALGPS2, LINC00926, PAX5, IGHM, ARHGAP24 
+	   HMGB2, NUSAP1, LIX1-AS1, MKI67, CD83, TOP2A, MTSS1, MARCH1, BLK, HIST1H4C 
+	   IGHD, LARGE1, PLEKHG1, PRC1, AC120193.1, PTPRK, AP002075.1, TUBA1B, CENPF, CA2 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Performing TF-IDF normalization
+Running SVD
+Scaling cell embeddings
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 6 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:24:26 UMAP embedding parameters a = 0.9922 b = 1.112
+14:24:27 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:24:29 Initializing from normalized Laplacian + noise (using irlba)
+14:24:31 Commencing optimization for 200 epochs, with 1601972 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:24:50 Optimization finished
+Warning message:
+In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ATAC.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "80p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD74, JUN, TNFAIP3, BACH2, HDAC9, AFF3, CD69, CD247, SAT1, ANXA1 
+	   MEF2C, MARCH1, HLA-DRB1, SAMSN1, PDE4B, BCL2, NAMPT, HLA-DRA, ARHGAP24, PDE4D 
+	   INPP4B, CCL5, IL32, THEMIS, ADGRE5, PLXDC2, GNLY, FAM49A, IL7R, TGFBR3 
+Negative:  SLC4A1, SOX6, ANK1, SPTA1, SLC25A37, SNCA, CR1L, HEMGN, SPTB, HBM 
+	   CA2, ALAS2, RHAG, CA1, GYPB, HBD, RHCE, AHSP, BLVRB, TSPAN5 
+	   HMBS, HBA1, SLC25A21, TFRC, EPB42, SLC22A23, OSBP2, HBA2, TLCD4, GYPA 
+PC_ 2 
+Positive:  VCAN, PLXDC2, NAMPT, FCN1, DMXL2, SLC8A1, IRAK3, RBM47, LRMDA, LRRK2 
+	   FGD4, SLC11A1, MCTP1, RAB31, CSF3R, TBXAS1, SULF2, ACSL1, CLEC7A, SAT1 
+	   TLR2, PLAUR, PID1, NEAT1, TMTC2, TYMP, KYNU, CPPED1, EPB41L3, FAM49A 
+Negative:  CD247, CD69, BACH2, IL32, CCL5, THEMIS, TGFBR3, GNLY, INPP4B, IL7R 
+	   CAMK4, NKG7, NCALD, TOX, PRF1, ANK3, LINC01934, IKZF2, BCL2, PPP2R2B 
+	   LTB, LEF1, EBF1, A2M, KCNQ5, NR3C2, GZMH, TXK, HIST1H4C, PAX5 
+PC_ 3 
+Positive:  CD247, NKG7, CCL5, GNLY, IL32, TGFBR3, PRF1, ID2, NCALD, TNFAIP3 
+	   THEMIS, GZMH, CCL4, PPP2R2B, IL7R, GZMB, FGFBP2, SPON2, DUSP2, LINC01934 
+	   A2M, PIP4K2A, TRBC1, TOX, JUNB, TXK, INPP4B, KLRB1, PDGFD, LINC00299 
+Negative:  AFF3, BANK1, EBF1, PAX5, RALGPS2, FCRL1, BACH2, IGHM, TCF4, KHDRBS2 
+	   CDK14, COL19A1, MS4A1, RUBCNL, PCDH9, MEF2C, OSBPL10, PLEKHG1, NIBAN3, CD74 
+	   BCL11A, HLA-DRA, LINC00926, SLC9A7, COBLL1, BLK, ADAM28, LIX1-AS1, LINC01374, LARGE1 
+PC_ 4 
+Positive:  MIR924HG, SLC25A21, DIAPH3, NFIA, CDC42BPA, KIAA1211, CENPP, LTBP1, MBOAT2, NKAIN2 
+	   CENPF, BRIP1, MKI67, FAM13A, TOP2A, CCDC26, ASPM, SMC4, RRM2, HIST1H3B 
+	   PTH2R, ATAD2, HMGA2, ZNF385D, MEIS1, HIST1H1B, ERG, FHIT, NUSAP1, TAFA2 
+Negative:  TMCC2, TRIM58, XPO7, TBCEL, UBE2H, TCP11L2, NRXN3, FLACC1, ARL4A, MARCH8 
+	   BNIP3L, SLC2A1, TENT5C, ARHGAP42, ACSL6, TRAK2, UBR2, LPIN2, AC079804.3, CLIC2 
+	   WDR26, UBE2O, BPGM, NCOA4, MARCH3, CPEB4, PIM1, MKRN1, ARHGEF12, RNF19A 
+PC_ 5 
+Positive:  BANK1, MS4A1, FCRL1, COL19A1, OSBPL10, RALGPS2, LINC00926, IGHM, PAX5, ARHGAP24 
+	   HMGB2, CD83, NUSAP1, LIX1-AS1, MTSS1, MARCH1, MKI67, TOP2A, BLK, IGHD 
+	   LARGE1, HIST1H4C, PLEKHG1, JUNB, PRC1, AC120193.1, UBE2S, AP002075.1, TUBA1B, PTPRK 
+Negative:  NKAIN2, MEIS1, CALN1, MED12L, DACH1, MSRB3, CHRM3, ERG, ZNF385D, ANGPT1 
+	   PRKG1, RNF220, AJ009632.2, COL24A1, CASC15, MIR99AHG, PBX1, LINC01122, GPC5, NEGR1 
+	   NAALADL2, SCN9A, LINC01478, AC023590.1, FAM160A1, LNCAROD, TMCC2, TFPI, CUX2, TAFA2 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Performing TF-IDF normalization
+Running SVD
+Scaling cell embeddings
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 6 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:33:16 UMAP embedding parameters a = 0.9922 b = 1.112
+14:33:17 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:33:20 Initializing from normalized Laplacian + noise (using irlba)
+14:33:23 Commencing optimization for 200 epochs, with 1836720 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:33:50 Optimization finished
+Warning messages:
+1: Quick-TRANSfer stage steps exceeded maximum (= 2769750) 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ATAC.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "90p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD74, JUN, TNFAIP3, BACH2, HDAC9, AFF3, CD69, CD247, ANXA1, SAT1 
+	   MEF2C, SAMSN1, MARCH1, HLA-DRB1, BCL2, PDE4B, NAMPT, HLA-DRA, PDE4D, ARHGAP24 
+	   INPP4B, IL32, CCL5, THEMIS, PLXDC2, GNLY, FAM49A, NKG7, IL7R, TGFBR3 
+Negative:  SLC4A1, SOX6, ANK1, SPTA1, SLC25A37, SNCA, CR1L, HEMGN, SPTB, HBM 
+	   CA2, ALAS2, CA1, RHAG, GYPB, HBD, RHCE, AHSP, BLVRB, TSPAN5 
+	   HMBS, HBA1, SLC25A21, EPB42, TFRC, OSBP2, SLC22A23, TLCD4, HBA2, GYPA 
+PC_ 2 
+Positive:  CD247, CD69, BACH2, IL32, CCL5, THEMIS, TGFBR3, IL7R, GNLY, INPP4B 
+	   NKG7, CAMK4, NCALD, TOX, PRF1, ANK3, LINC01934, IKZF2, BCL2, PPP2R2B 
+	   LTB, LEF1, EBF1, A2M, KCNQ5, GZMH, NR3C2, TXK, HIST1H4C, TRBC1 
+Negative:  VCAN, PLXDC2, NAMPT, FCN1, DMXL2, SLC8A1, IRAK3, RBM47, LRMDA, LRRK2 
+	   FGD4, SLC11A1, MCTP1, RAB31, CSF3R, TBXAS1, ACSL1, SULF2, CLEC7A, SAT1 
+	   PLAUR, PID1, TMTC2, TYMP, NEAT1, CPPED1, KYNU, FAM49A, EPB41L3, CREB5 
+PC_ 3 
+Positive:  CD247, NKG7, CCL5, GNLY, IL32, TGFBR3, PRF1, ID2, NCALD, TNFAIP3 
+	   THEMIS, GZMH, CCL4, PPP2R2B, IL7R, FGFBP2, GZMB, SPON2, DUSP2, LINC01934 
+	   A2M, PIP4K2A, TRBC1, JUNB, TOX, INPP4B, KLRB1, TXK, PDGFD, LINC00299 
+Negative:  AFF3, BANK1, EBF1, PAX5, RALGPS2, FCRL1, BACH2, IGHM, TCF4, KHDRBS2 
+	   CDK14, COL19A1, RUBCNL, MS4A1, PCDH9, MEF2C, OSBPL10, NIBAN3, PLEKHG1, CD74 
+	   BCL11A, HLA-DRA, SLC9A7, GNG7, LINC00926, COBLL1, BLK, ADAM28, LIX1-AS1, LINC01374 
+PC_ 4 
+Positive:  MIR924HG, DIAPH3, SLC25A21, NFIA, CDC42BPA, KIAA1211, CENPP, LTBP1, NKAIN2, MBOAT2 
+	   CENPF, BRIP1, MKI67, FAM13A, CCDC26, TOP2A, ASPM, ZNF385D, ATAD2, RRM2 
+	   HIST1H3B, MEIS1, SMC4, PTH2R, ERG, NSD2, HMGA2, HIST1H1B, FHIT, TAFA2 
+Negative:  TMCC2, TRIM58, XPO7, TBCEL, UBE2H, NRXN3, TCP11L2, FLACC1, ARL4A, BNIP3L 
+	   MARCH8, SLC2A1, TENT5C, ARHGAP42, TRAK2, BPGM, AC079804.3, UBR2, WDR26, LPIN2 
+	   ACSL6, UBE2O, MARCH3, CPEB4, NCOA4, CLIC2, PIM1, MKRN1, BANK1, FRMD4A 
+PC_ 5 
+Positive:  NKAIN2, MEIS1, DACH1, CALN1, MED12L, MSRB3, ERG, CHRM3, ZNF385D, ANGPT1 
+	   PRKG1, RNF220, COL24A1, AJ009632.2, MIR99AHG, CASC15, LINC01122, LINC01478, AC023590.1, PBX1 
+	   FAM160A1, SCN9A, CUX2, NAALADL2, NEGR1, PLXNA4, GPC5, NRP1, RHEX, LNCAROD 
+Negative:  BANK1, MS4A1, FCRL1, COL19A1, OSBPL10, RALGPS2, LINC00926, PAX5, IGHM, ARHGAP24 
+	   LIX1-AS1, MTSS1, CD83, HMGB2, NUSAP1, MKI67, MARCH1, BLK, TOP2A, IGHD 
+	   PLEKHG1, LARGE1, HIST1H4C, EBF1, BACH2, AC120193.1, PTPRK, AP002075.1, PRC1, FCRL2 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Performing TF-IDF normalization
+Running SVD
+Scaling cell embeddings
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 6 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:42:58 UMAP embedding parameters a = 0.9922 b = 1.112
+14:42:59 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:43:01 Initializing from normalized Laplacian + noise (using irlba)
+14:43:04 Commencing optimization for 200 epochs, with 2068028 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:43:29 Optimization finished
+Warning message:
+In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ATAC.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "100p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD74, PLCB1, JUN, TNFAIP3, BACH2, HDAC9, AFF3, CD69, CD247, SAT1 
+	   ANXA1, SAMSN1, MEF2C, MARCH1, HLA-DRB1, BCL2, PDE4B, NAMPT, HLA-DRA, ARHGAP24 
+	   PDE4D, INPP4B, IL32, PLXDC2, CCL5, ADGRE5, THEMIS, FAM49A, GNLY, TBXAS1 
+Negative:  SLC4A1, SOX6, ANK1, SPTA1, SLC25A37, SNCA, CR1L, HEMGN, SPTB, HBM 
+	   CA2, ALAS2, CA1, RHAG, GYPB, HBD, RHCE, AHSP, BLVRB, TSPAN5 
+	   HMBS, HBA1, SLC25A21, EPB42, TFRC, OSBP2, SLC22A23, TLCD4, HBA2, GYPA 
+PC_ 2 
+Positive:  CD247, BACH2, CD69, IL32, THEMIS, CCL5, TGFBR3, INPP4B, IL7R, CAMK4 
+	   GNLY, NKG7, NCALD, TOX, PRF1, ANK3, LINC01934, IKZF2, BCL2, LTB 
+	   PPP2R2B, EBF1, LEF1, KCNQ5, A2M, NR3C2, PAX5, GZMH, TXK, HIST1H4C 
+Negative:  VCAN, PLXDC2, NAMPT, FCN1, DMXL2, SLC8A1, IRAK3, RBM47, LRMDA, LRRK2 
+	   FGD4, SLC11A1, MCTP1, RAB31, CSF3R, TBXAS1, ACSL1, SULF2, CLEC7A, SAT1 
+	   TLR2, PLAUR, PID1, TMTC2, NEAT1, TYMP, CPPED1, KYNU, EPB41L3, CREB5 
+PC_ 3 
+Positive:  AFF3, BANK1, EBF1, PAX5, RALGPS2, FCRL1, BACH2, IGHM, TCF4, KHDRBS2 
+	   CDK14, COL19A1, RUBCNL, MS4A1, PCDH9, MEF2C, OSBPL10, NIBAN3, PLEKHG1, CD74 
+	   BCL11A, HLA-DRA, SLC9A7, LINC00926, GNG7, COBLL1, BLK, ADAM28, LIX1-AS1, LINC01374 
+Negative:  CD247, NKG7, CCL5, GNLY, IL32, TGFBR3, PRF1, ID2, NCALD, TNFAIP3 
+	   THEMIS, GZMH, CCL4, PPP2R2B, IL7R, FGFBP2, GZMB, SPON2, DUSP2, LINC01934 
+	   A2M, PIP4K2A, TRBC1, TOX, JUNB, INPP4B, TXK, KLRB1, PDGFD, LINC00299 
+PC_ 4 
+Positive:  TMCC2, TRIM58, XPO7, TBCEL, UBE2H, TCP11L2, NRXN3, FLACC1, ARL4A, BNIP3L 
+	   TENT5C, MARCH8, SLC2A1, ARHGAP42, TRAK2, BPGM, UBR2, WDR26, ACSL6, AC079804.3 
+	   LPIN2, UBE2O, BANK1, MARCH3, NCOA4, CPEB4, MKRN1, PIM1, CLIC2, FRMD4A 
+Negative:  MIR924HG, DIAPH3, SLC25A21, CDC42BPA, NFIA, KIAA1211, CDK6, NKAIN2, CENPP, LTBP1 
+	   MBOAT2, BRIP1, MEIS1, CENPF, ZNF385D, CCDC26, ERG, FAM13A, MKI67, PTH2R 
+	   FHIT, TAFA2, ASPM, TOP2A, CALN1, HIST1H3B, HMGA2, ATAD2, RRM2, SMC4 
+PC_ 5 
+Positive:  NKAIN2, MEIS1, CALN1, DACH1, MSRB3, MED12L, ERG, CHRM3, ZNF385D, ANGPT1 
+	   PRKG1, RNF220, AJ009632.2, COL24A1, CASC15, MIR99AHG, LINC01122, PBX1, CDK6, NAALADL2 
+	   GPC5, NEGR1, SCN9A, LINC01478, AC023590.1, TMCC2, FAM160A1, LNCAROD, CUX2, TFPI 
+Negative:  BANK1, MS4A1, FCRL1, COL19A1, OSBPL10, RALGPS2, NUSAP1, MKI67, LINC00926, HMGB2 
+	   TOP2A, IGHM, PAX5, ARHGAP24, HIST1H4C, CD83, MTSS1, LIX1-AS1, MARCH1, PRC1 
+	   BLK, TUBA1B, IGHD, TPX2, CENPF, LARGE1, PLEKHG1, TUBB, CENPE, CA2 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Performing TF-IDF normalization
+Running SVD
+Scaling cell embeddings
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 6 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:54:13 UMAP embedding parameters a = 0.9922 b = 1.112
+14:54:14 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:54:17 Initializing from normalized Laplacian + noise (using irlba)
+14:54:20 Commencing optimization for 200 epochs, with 2304392 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:54:51 Optimization finished
+Warning messages:
+1: Quick-TRANSfer stage steps exceeded maximum (= 3462450) 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ATAC.weight are used to store the modality weights
+> 

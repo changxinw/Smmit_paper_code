@@ -1,0 +1,2277 @@
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "10p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  IGHM, VPREB3, TCL1A, CD79A, CD79B, CD24, NUSAP1, AFF3, CENPF, MYL4 
+	   PAX5, MKI67, TOP2A, CA2, HIST1H1B, PCLAF, GYPA, NIBAN3, BCL7A, AHSP 
+	   CA1, TCF4, GYPB, HEMGN, PCDH9, ALAS2, IGHD, HBM, TYMS, STMN1 
+Negative:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   GZMH, KLRB1, CCL4, KLRF1, KLRK1, SAMD3, SPON2, CD7, GZMB, HOPX 
+	   IL2RB, TRBC1, PYHIN1, TRDC, MATK, ADGRG1, MYOM2, CMC1, XCL2, SYNE1 
+PC_ 2 
+Positive:  BLVRB, LYZ, S100A9, S100A8, VCAN, LST1, S100A12, CD14, AC020656.1, GYPA 
+	   CA2, CFD, CA1, GYPB, AHSP, NAMPT, KLF1, HEMGN, ALAS2, AC020916.1 
+	   HBM, PLBD1, SLC4A1, RHAG, HBD, HMBS, CSF3R, SMIM1, KLF4, SNCA 
+Negative:  IGHM, CD79B, CD79A, TCL1A, VPREB3, AFF3, IGHD, MS4A1, PAX5, CD24 
+	   NIBAN3, PCDH9, RALGPS2, BCL7A, IGKC, SPIB, FCRL1, FCRLA, BANK1, CD72 
+	   CD22, IGLC1, BACH2, TNFRSF13C, IGLC2, LINC00926, TCF4, LTB, LINC02397, CCDC191 
+PC_ 3 
+Positive:  S100A9, LYZ, S100A8, VCAN, LST1, CD14, HLA-DRB1, S100A12, NAMPT, AC020656.1 
+	   CFD, AC020916.1, PLBD1, CSF3R, KLF4, HLA-DQB1, PLAUR, C5AR1, MARCKS, CXCL8 
+	   RHOB, RBP7, CLEC4E, MEF2C, MS4A7, CDA, TREM1, CYP1B1, LGALS2, RETN 
+Negative:  GYPA, AHSP, CA1, ALAS2, GYPB, CA2, PRDX2, HEMGN, HBM, NKG7 
+	   SLC4A1, GZMA, RHAG, CST7, HMBS, HBD, GYPC, CCL5, KLF1, GNLY 
+	   KLRD1, TLCD4, PRF1, MYL4, SPTA1, RHCE, CTSW, CD247, SMIM1, NUSAP1 
+PC_ 4 
+Positive:  GZMB, GNLY, FGFBP2, KLRF1, NKG7, SPON2, PRF1, KLRD1, CLIC3, FCGR3A 
+	   CX3CR1, GZMH, CST7, MYOM2, ADGRG1, CCL4, TRDC, GZMA, IGFBP7, LYZ 
+	   S100A8, S1PR5, S100A9, SH2D1B, CTSW, HOPX, C1orf21, CD38, PRSS23, VCAN 
+Negative:  LTB, IL7R, TRAC, TCF7, MAL, CCR7, OXNAD1, PRKCQ-AS1, TRABD2A, LEF1 
+	   TRAT1, CAMK4, BCL2, AQP3, INPP4B, FAM102A, CD28, AL499604.1, CHRM3-AS2, CD69 
+	   TSHZ2, CD40LG, GPR183, RGCC, NELL2, LINC02273, LRRN3, CD6, BIRC3, SH3YL1 
+PC_ 5 
+Positive:  IGLL1, VPREB1, MME, STMN1, SOX4, ARPP21, CMTM8, MYB, DNTT, AKAP12 
+	   CD9, WASF1, LEF1, CFAP73, IL7R, TYMS, P4HA2, MZB1, UHRF1, PPP1R14B 
+	   LDLRAD4, CDK6, UBE2C, SMIM24, HIST1H3B, AEBP1, TOP2A, SOCS2, IRF4, AC068587.4 
+Negative:  MS4A1, LINC00926, BANK1, TNFRSF13C, RALGPS2, FCER2, IGHD, HVCN1, FCRL1, PLPP5 
+	   HLA-DQA1, ADAM28, HLA-DOB, SWAP70, LINC02397, CD40, CD22, COL19A1, GYPA, HBM 
+	   BIRC3, SLC4A1, GYPB, CA2, FCRL2, IL4R, TLR10, ALAS2, AHSP, ARHGAP24 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Normalizing across cells
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD36, CD41, CD11c, CD63, CD172a, CD35, CD11b, CD33, CD14, CD32 
+	   CD328, CD31, CD9, CD62P, CD192, CD13, CD88, CD49b, CD58, CD1d 
+	   CD93, CD224, CD39, CD54, CD141, CD64, CD86, CD101, CD107a, HLA-DR 
+Negative:  CD2, CD352, CD3, CD5, CD7, TCR, CD81, CD52, CD27, CD127 
+	   CD278, CD26, CD45, CD4, CD45RA, CD8, CD28, CD226, CD47, KLRG1 
+	   CD48, CD314, integrinB7, IgM, HLA-A-B-C, CD161, CD73, CD44, HLA-E, CD195 
+PC_ 2 
+Positive:  CD11a, CD162, CD18, CD48, CD101, CD44, CD41, CD45, CD49f, CD11c 
+	   CD29, CD11b, CD328, CD2, CD33, CD226, CD63, CD31, CD3, CD172a 
+	   CD14, CD62P, CD224, CD95, CD93, HLA-A-B-C, CD127, TCR, CD7, CD5 
+Negative:  CD72, CD19, CD20, CD24, CD22, IgD, CD124, CD40, CD21, CD23 
+	   CD185, CD268, CD272, CD79b, CD154, CD152, CD105, CD137, CD71, CD279 
+	   CD83, CD115, HLA-DR, Podoplanin, CD73, CD163, CD270, CD45RA, CD223, CD1c 
+PC_ 3 
+Positive:  CD152, CD105, CD279, CD137, CD154, CD28, CD95, CD163, CD223, CD314 
+	   TIGIT, CD23, CD124, CD115, CD94, Podoplanin, CD112, CX3CR1, CD141, CD303 
+	   CD319, CD83, CD56, CD88, CD45RO, CD335, CD161, FceRIa, CD158b, CD134 
+Negative:  CD22, CD21, CD268, IgD, CD19, CD72, CD32, CD272, CD40, CD20 
+	   IgM, HLA-A-B-C, HLA-DR, CD39, CD35, CD73, CD45, CD44, CD47, CD48 
+	   CD52, CD9, CD185, CD1c, CD31, CD196, CD352, CD79b, integrinB7, CD49d 
+PC_ 4 
+Positive:  CD4, CD5, CD28, CD45RO, CD82, CD26, CD27, CD127, CD3, CD278 
+	   TCR, CD52, CD224, CD194, CD49f, CD71, CD62L, CD95, CD36, CD192 
+	   CD279, CD101, CD105, CD154, CD44, CD1d, CD152, CD88, CD2, CD115 
+Negative:  CD56, CD16, CD122, CD244, CD94, CD335, CD45RA, CD328, CD158e1, CD158 
+	   CD314, CD57, CD161, CD158b, CD38, KLRG1, CX3CR1, CD11a, CD319, CD226 
+	   CD162, CD7, CD81, CD352, CD54, TIGIT, CD63, CD18, HLA-A-B-C, CD45 
+PC_ 5 
+Positive:  CD49d, CD58, CD29, CD71, HLA-A-B-C, CD81, HLA-DR, CD319, CD244, CD47 
+	   HLA-E, CD44, CD88, CD270, CD123, CD38, CD107a, FceRIa, CD115, CD86 
+	   CD119, CD1d, CD279, TIGIT, CD31, CD314, CD105, CD45RO, CD85j, CD11a 
+Negative:  CD57, CD35, CD41, CD62P, CD158b, CD158e1, CD101, CD172a, CD56, IgD 
+	   CD40, CD32, CD49a, CD62L, CD73, CD5, CD49f, CD21, CD45RA, IgM 
+	   CD7, CD93, CD127, CD14, CD27, CD4, CD79b, CD3, CD11b, CD194 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:38:20 UMAP embedding parameters a = 0.9922 b = 1.112
+14:38:20 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:38:21 Initializing from normalized Laplacian + noise (using irlba)
+14:38:21 Commencing optimization for 500 epochs, with 248202 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:38:29 Optimization finished
+Warning messages:
+1: Cannot add objects with duplicate keys (offending key: PC_), setting key to 'apca_' 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ADT.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "20p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  GYPA, NUSAP1, CA2, AHSP, CENPF, GYPB, TOP2A, CA1, ALAS2, HEMGN 
+	   MYL4, MKI67, HBM, RHAG, SLC4A1, HBD, SPTA1, PCLAF, KLF1, HMBS 
+	   DLGAP5, HIST1H1B, HIST1H3B, BIRC5, TLCD4, TPX2, TYMS, SNCA, RHCE, CDK1 
+Negative:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   GZMH, CCL4, KLRB1, KLRK1, KLRF1, SAMD3, GZMB, SPON2, CD7, HOPX 
+	   IL2RB, PYHIN1, TRBC1, TRDC, MATK, FCGR3A, SYNE1, CX3CR1, ADGRG1, MYOM2 
+PC_ 2 
+Positive:  IGHM, CD79B, CD79A, TCL1A, VPREB3, AFF3, IGHD, PAX5, CD24, MS4A1 
+	   NIBAN3, PCDH9, BCL7A, SPIB, CD72, CD22, RALGPS2, FCRL1, BANK1, BACH2 
+	   IGLC1, IGLC2, IGKC, FCRLA, TCF4, TNFRSF13C, LINC00926, EBF1, CCDC191, LINC02397 
+Negative:  LYZ, S100A9, S100A8, VCAN, BLVRB, LST1, S100A12, AC020656.1, CFD, NAMPT 
+	   AC020916.1, PLBD1, KLF4, PLAUR, C5AR1, GYPA, CXCL8, RBP7, CA2, GYPB 
+	   AHSP, KLF1, RHAG, CA1, CDA, HEMGN, ALAS2, SLC4A1, HMBS, RETN 
+PC_ 3 
+Positive:  LYZ, S100A9, S100A8, HLA-DRB1, VCAN, LST1, S100A12, NAMPT, AC020656.1, CFD 
+	   HLA-DQB1, HLA-DPB1, AC020916.1, KLF4, PLBD1, MEF2C, MARCKS, PLAUR, C5AR1, HLA-DQA1 
+	   CXCL8, RBP7, RHOB, MS4A7, CDA, CLEC4E, TREM1, LGALS2, CYP1B1, IGHM 
+Negative:  NKG7, GZMA, CST7, CCL5, KLRD1, GNLY, PRF1, CD247, CTSW, FGFBP2 
+	   GZMH, CCL4, KLRB1, KLRK1, KLRF1, GYPA, SAMD3, SPON2, PRDX2, GYPB 
+	   CD7, ALAS2, AHSP, HEMGN, SYNE2, SLC4A1, CA1, GZMB, IL2RB, RHAG 
+PC_ 4 
+Positive:  GZMB, GNLY, FGFBP2, KLRF1, NKG7, KLRD1, SPON2, PRF1, CLIC3, FCGR3A 
+	   CST7, GZMH, CX3CR1, MYOM2, TRDC, GZMA, CCL4, ADGRG1, LYZ, PRSS23 
+	   CD38, HOPX, SH2D1B, IL2RB, S100A9, TTC38, SOX4, VPREB1, CTSW, S100A8 
+Negative:  LTB, IL7R, TRAC, TCF7, MAL, CCR7, CD27, OXNAD1, PRKCQ-AS1, TRABD2A 
+	   LEF1, TRAT1, FLT3LG, CAMK4, AQP3, INPP4B, CD28, CHRM3-AS2, CD40LG, CD69 
+	   AL499604.1, TNFRSF25, TSHZ2, ABLIM1, GPR183, RGCC, NELL2, LINC02273, LRRN3, BIRC3 
+PC_ 5 
+Positive:  IGLL1, VPREB1, STMN1, MME, SOX4, ARPP21, MYB, CMTM8, CD9, PPP1R14B 
+	   MZB1, DNTT, AKAP12, CDK6, TYMS, IRF4, IL7R, WASF1, GIHCG, LEF1 
+	   CFAP73, ITM2C, LDLRAD4, SSBP2, SMIM24, PCLAF, UHRF1, ACSM3, AEBP1, PRSS57 
+Negative:  MS4A1, LINC00926, TNFRSF13C, BANK1, RALGPS2, FCER2, IGHD, FCRL1, HVCN1, PLPP5 
+	   SWAP70, LINC02397, HLA-DOB, HLA-DQA1, CD40, ADAM28, CD22, COL19A1, SNX22, FCRL2 
+	   CD79A, TLR10, IL4R, BIRC3, P2RX5, MEF2C, ARHGAP24, SLC4A1, CD83, FCRL5 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Normalizing across cells
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD36, CD41, CD11c, CD63, CD172a, CD35, CD11b, CD33, CD14, CD32 
+	   CD31, CD328, CD62P, CD9, CD192, CD13, CD49b, CD93, CD58, CD88 
+	   CD1d, CD224, CD54, CD39, CD86, CD64, CD101, CD141, CD107a, CD29 
+Negative:  CD2, CD352, CD5, CD3, CD7, TCR, CD81, CD52, CD27, CD127 
+	   CD278, CD45RA, CD26, CD4, CD45, CD8, CD28, CD314, KLRG1, CD226 
+	   CD47, integrinB7, IgM, CD48, CD73, HLA-E, CD161, HLA-A-B-C, CD270, CD94 
+PC_ 2 
+Positive:  CD11a, CD162, CD48, CD18, CD101, CD44, CD45, CD49f, CD2, CD29 
+	   CD41, CD226, CD3, CD11c, CD328, CD11b, CD7, CD33, CD5, TCR 
+	   CD31, CD47, CD63, HLA-A-B-C, CD27, CD127, CD172a, CD244, CD4, CD26 
+Negative:  CD72, CD19, CD20, CD24, CD124, CD22, IgD, CD23, CD40, CD21 
+	   CD185, CD152, CD268, CD105, CD79b, CD154, CD272, CD137, CD71, CD279 
+	   CD115, CD83, Podoplanin, HLA-DR, CD163, CD223, CD270, CD141, CD1d, CD1c 
+PC_ 3 
+Positive:  CD152, CD105, CD137, CD279, CD154, CD28, CD95, CD163, CD94, CD223 
+	   CD314, TIGIT, CD23, CD124, CD115, Podoplanin, CX3CR1, CD112, CD319, CD303 
+	   CD141, CD45RO, CD56, CD335, CD83, CD88, CD161, CD158b, CD134, FceRIa 
+Negative:  CD22, CD21, CD268, IgD, CD19, CD72, CD32, CD40, CD272, CD20 
+	   IgM, HLA-DR, HLA-A-B-C, CD39, CD73, CD35, CD45, CD47, CD44, CD48 
+	   CD52, CD1c, CD185, CD196, CD9, CD352, CD31, CD79b, integrinB7, CD49d 
+PC_ 4 
+Positive:  CD4, CD5, CD28, CD26, CD127, CD45RO, CD27, CD3, CD82, CD278 
+	   TCR, CD52, CD224, CD49f, CD194, CD62L, CD71, CD101, CD192, CD36 
+	   CD279, CD95, CD88, CD105, CD124, CD44, CD154, CD152, CD2, CD115 
+Negative:  CD16, CD56, CD122, CD94, CD244, CD335, CD45RA, CD328, CD158e1, CD57 
+	   CD158, CD314, CD161, CD38, KLRG1, CD158b, CX3CR1, CD11a, CD226, CD319 
+	   CD162, CD81, CD352, CD7, CD54, HLA-A-B-C, TIGIT, CD63, CD18, CD45 
+PC_ 5 
+Positive:  CD49d, CD58, CD29, CD71, HLA-A-B-C, CD81, CD244, CD319, HLA-DR, HLA-E 
+	   CD47, CD44, CD88, CD270, CD38, CD107a, CD115, FceRIa, CD1d, TIGIT 
+	   CD45RO, CD86, CD123, CD119, CD279, CD314, CD141, CD82, CD31, CD18 
+Negative:  CD57, CD41, CD35, CD62P, CD158b, CD172a, CD56, IgD, CD158e1, CD101 
+	   CD73, CD32, CD40, CD49a, CD49f, CD127, CD45RA, CD62L, IgM, CD21 
+	   CD7, CD27, CD4, CD26, CD5, CD158, integrinB7, CD14, CD79b, CD328 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:39:31 UMAP embedding parameters a = 0.9922 b = 1.112
+14:39:32 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:39:33 Initializing from normalized Laplacian + noise (using irlba)
+14:39:33 Commencing optimization for 200 epochs, with 507736 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:39:39 Optimization finished
+Warning messages:
+1: Cannot add objects with duplicate keys (offending key: PC_), setting key to 'apca_' 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ADT.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "30p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   IL32, GZMH, CCL4, KLRB1, KLRF1, KLRK1, SAMD3, GZMB, SPON2, CD7 
+	   IL2RB, HOPX, PYHIN1, TRBC1, TRDC, MATK, FCGR3A, ADGRG1, CX3CR1, SYNE1 
+Negative:  NUSAP1, GYPA, CA2, CENPF, AHSP, GYPB, HEMGN, MYL4, CA1, ALAS2 
+	   TOP2A, MKI67, RHAG, HBM, SLC4A1, SPTA1, HBD, PCLAF, HIST1H1B, HMBS 
+	   DLGAP5, KLF1, BIRC5, TLCD4, TPX2, HIST1H3B, ASPM, SNCA, IGHM, RHCE 
+PC_ 2 
+Positive:  IGHM, CD79B, CD79A, TCL1A, VPREB3, AFF3, IGHD, MS4A1, PAX5, NIBAN3 
+	   CD24, PCDH9, SPIB, BCL7A, RALGPS2, CD72, BANK1, TNFRSF13C, FCRL1, IGKC 
+	   CD22, FCRLA, IGLC2, IGLC1, BACH2, LINC00926, TCF4, LTB, LINC02397, CCDC191 
+Negative:  S100A9, LYZ, S100A8, VCAN, LST1, S100A12, BLVRB, CD14, AC020656.1, CFD 
+	   NAMPT, AC020916.1, PLBD1, KLF4, PLAUR, C5AR1, RBP7, CXCL8, GYPA, CA2 
+	   CDA, GYPB, AHSP, HEMGN, KLF1, RHAG, CLEC4E, CYP1B1, RETN, RNASE2 
+PC_ 3 
+Positive:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   GYPA, GZMH, CCL4, KLRB1, HEMGN, GYPB, KLRF1, AHSP, KLRK1, IL32 
+	   ALAS2, SAMD3, PRDX2, RHAG, SLC4A1, HBM, CA1, CA2, SPON2, GYPC 
+Negative:  S100A9, HLA-DRB1, LYZ, S100A8, VCAN, LST1, CD14, S100A12, HLA-DQB1, NAMPT 
+	   CFD, AC020656.1, MEF2C, AC020916.1, KLF4, PLBD1, MARCKS, HLA-DQA1, C5AR1, PLAUR 
+	   IGHM, CD79A, RBP7, CXCL8, MS4A1, RHOB, IGHD, HVCN1, MS4A7, CLEC4E 
+PC_ 4 
+Positive:  GZMB, GNLY, FGFBP2, KLRF1, SPON2, KLRD1, PRF1, NKG7, CLIC3, FCGR3A 
+	   CX3CR1, CST7, GZMH, MYOM2, TRDC, CCL4, ADGRG1, GZMA, LYZ, S100A8 
+	   S100A9, IGFBP7, VCAN, IL2RB, PRSS23, SH2D1B, HOPX, S1PR5, CD14, S100A12 
+Negative:  LTB, IL7R, TRAC, TCF7, MAL, CCR7, IL32, PRKCQ-AS1, LEF1, TRABD2A 
+	   TRAT1, CAMK4, INPP4B, AQP3, FAM102A, CD28, GPR183, CD40LG, CHRM3-AS2, LDLRAP1 
+	   TNFRSF25, TSHZ2, CD69, RGCC, NELL2, LRRN3, LINC02273, LINC01550, PDE3B, TC2N 
+PC_ 5 
+Positive:  MS4A1, LINC00926, BANK1, TNFRSF13C, RALGPS2, IGHD, FCER2, HVCN1, FCRL1, PLPP5 
+	   LINC02397, ADAM28, SWAP70, HLA-DOB, CD40, HLA-DQA1, CD22, BIRC3, COL19A1, IL4R 
+	   FCRL2, SNX22, TLR10, ARHGAP24, CD79A, P2RX5, BLK, CD83, PNOC, SLC4A1 
+Negative:  IGLL1, VPREB1, STMN1, MME, SOX4, ARPP21, CMTM8, MYB, DNTT, MZB1 
+	   PPP1R14B, AKAP12, CD9, TYMS, ITM2C, CDK6, GIHCG, IRF4, UHRF1, LDLRAD4 
+	   SMIM24, WASF1, CFAP73, LEF1, SSBP2, EGFL7, IL7R, PCLAF, TCF4, ACSM3 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Normalizing across cells
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD36, CD41, CD11c, CD63, CD172a, CD35, CD11b, CD33, CD14, CD32 
+	   CD31, CD328, CD9, CD62P, CD13, CD49b, CD192, CD93, CD58, CD88 
+	   CD224, CD1d, CD54, CD86, CD101, CD64, CD39, CD29, CD107a, CD141 
+Negative:  CD352, CD2, CD5, CD3, CD7, TCR, CD81, CD52, CD27, CD127 
+	   CD45RA, CD278, CD28, CD26, CD4, CD8, CD45, CD314, KLRG1, CD226 
+	   integrinB7, CD47, IgM, CD73, CD48, CD270, HLA-E, CD161, CD94, CD195 
+PC_ 2 
+Positive:  CD11a, CD162, CD48, CD18, CD101, CD44, CD2, CD45, CD49f, CD3 
+	   CD226, CD29, CD7, CD5, TCR, CD328, CD41, CD11c, CD127, CD27 
+	   CD11b, CD4, CD26, CD95, CD278, CD47, CD244, CD33, CD224, CD45RO 
+Negative:  CD72, CD19, CD20, CD22, IgD, CD21, CD24, CD40, CD124, CD185 
+	   CD268, CD23, CD79b, CD272, CD152, CD105, CD154, HLA-DR, CD71, CD137 
+	   Podoplanin, CD115, CD1c, CD73, CD83, CD279, CD1d, CD163, CD223, CD270 
+PC_ 3 
+Positive:  CD152, CD105, CD137, CD279, CD154, CD23, CD28, CD223, CD163, CD124 
+	   CD115, CD94, TIGIT, CD314, CD95, Podoplanin, CD112, CX3CR1, CD141, CD303 
+	   CD319, CD83, CD88, CD335, CD45RO, CD56, FceRIa, CD304, CD161, CD134 
+Negative:  CD22, CD21, CD268, IgD, CD32, CD19, CD72, CD272, CD40, CD20 
+	   IgM, HLA-A-B-C, CD45, CD39, CD44, HLA-DR, CD47, CD48, CD73, CD35 
+	   CD52, CD352, CD1c, CD31, CD196, CD9, CD185, CD79b, CD49d, integrinB7 
+PC_ 4 
+Positive:  CD4, CD5, CD28, CD45RO, CD127, CD26, CD82, CD27, CD3, CD278 
+	   TCR, CD52, CD224, CD194, CD62L, CD49f, CD71, CD101, CD192, CD279 
+	   CD36, CD95, CD44, CD154, CD88, CD152, CD105, CD124, CD2, CD115 
+Negative:  CD56, CD16, CD122, CD244, CD94, CD335, CD328, CD45RA, CD158e1, CD57 
+	   CD158, CD161, CD314, CD38, CD158b, KLRG1, CX3CR1, CD11a, CD226, CD319 
+	   CD162, CD81, CD7, CD352, TIGIT, CD54, HLA-A-B-C, CD18, CD63, CD49d 
+PC_ 5 
+Positive:  CD49d, CD58, CD29, CD71, HLA-A-B-C, CD81, HLA-DR, CD244, CD319, HLA-E 
+	   CD47, CD44, CD88, CD38, CD270, CD123, CD107a, FceRIa, CD115, CD1d 
+	   CD86, CD45RO, TIGIT, CD119, CD279, CD314, CD141, CD105, CD31, CD82 
+Negative:  CD57, CD41, CD35, CD62P, CD172a, CD158b, CD158e1, CD56, CD101, IgD 
+	   CD73, CD32, CD40, CD49a, CD127, CD49f, CD62L, IgM, CD21, CD7 
+	   CD45RA, CD4, integrinB7, CD27, CD5, CD26, CD14, CD158, CD79b, CD328 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:41:15 UMAP embedding parameters a = 0.9922 b = 1.112
+14:41:16 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:41:17 Initializing from normalized Laplacian + noise (using irlba)
+14:41:17 Commencing optimization for 200 epochs, with 771054 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:41:26 Optimization finished
+Warning messages:
+1: Cannot add objects with duplicate keys (offending key: PC_), setting key to 'apca_' 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ADT.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "40p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  NUSAP1, GYPA, CA2, AHSP, CENPF, GYPB, CA1, MYL4, HEMGN, MKI67 
+	   TOP2A, RHAG, ALAS2, HBM, SLC4A1, HBD, SPTA1, PCLAF, HMBS, KLF1 
+	   DLGAP5, HIST1H1B, IGHM, VPREB3, TCL1A, TLCD4, BIRC5, TPX2, PRC1, SMIM1 
+Negative:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   GZMH, CCL4, KLRB1, KLRF1, KLRK1, GZMB, SPON2, CD7, HOPX, IL2RB 
+	   PYHIN1, TRBC1, TRDC, FCGR3A, MATK, ADGRG1, SYNE1, MYOM2, CX3CR1, CMC1 
+PC_ 2 
+Positive:  IGHM, CD79B, CD79A, TCL1A, VPREB3, AFF3, IGHD, PAX5, MS4A1, NIBAN3 
+	   CD24, PCDH9, BCL7A, SPIB, RALGPS2, CD22, BANK1, FCRL1, CD72, TNFRSF13C 
+	   IGKC, IGLC1, BACH2, FCRLA, IGLC2, LINC00926, TCF4, CCDC191, LTB, EBF1 
+Negative:  LYZ, S100A9, S100A8, VCAN, BLVRB, LST1, S100A12, CD14, AC020656.1, CFD 
+	   NAMPT, AC020916.1, PLBD1, CSF3R, GYPA, KLF4, CA2, PLAUR, GYPB, C5AR1 
+	   AHSP, CA1, HEMGN, KLF1, RHAG, ALAS2, HMBS, CXCL8, SLC4A1, HBM 
+PC_ 3 
+Positive:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   GYPA, GZMH, PRDX2, GYPB, CCL4, AHSP, KLRB1, HEMGN, ALAS2, CA1 
+	   KLRK1, KLRF1, RHAG, SLC4A1, CA2, HBM, GYPC, SPON2, HOPX, GZMB 
+Negative:  S100A9, LYZ, S100A8, VCAN, LST1, CD14, S100A12, NAMPT, AC020656.1, CFD 
+	   AC020916.1, HLA-DQB1, KLF4, CSF3R, PLBD1, PLAUR, C5AR1, MARCKS, MEF2C, CXCL8 
+	   RBP7, RHOB, HLA-DQA1, CDA, TREM1, CLEC4E, MS4A7, CYP1B1, LGALS2, SLC2A3 
+PC_ 4 
+Positive:  GZMB, GNLY, FGFBP2, KLRF1, SPON2, NKG7, PRF1, KLRD1, FCGR3A, CX3CR1 
+	   CLIC3, CST7, GZMH, MYOM2, TRDC, CCL4, ADGRG1, GZMA, LYZ, S100A8 
+	   S100A9, IGFBP7, CD38, VCAN, MME, SH2D1B, SOX4, VPREB1, S1PR5, HOPX 
+Negative:  LTB, IL7R, TRAC, TCF7, MAL, CCR7, PRKCQ-AS1, TRABD2A, LEF1, BCL2 
+	   TRAT1, CAMK4, INPP4B, AQP3, CD28, GPR183, CHRM3-AS2, AL499604.1, LDLRAP1, CD40LG 
+	   TSHZ2, CD69, TNFRSF25, RGCC, NELL2, LRRN3, LINC02273, BIRC3, PDE3B, ITK 
+PC_ 5 
+Positive:  MS4A1, LINC00926, BANK1, TNFRSF13C, RALGPS2, FCER2, IGHD, HVCN1, FCRL1, PLPP5 
+	   HLA-DQA1, HLA-DOB, LINC02397, SWAP70, CD40, ADAM28, CD22, IL4R, COL19A1, TLR10 
+	   BIRC3, FCRL2, SNX22, ARHGAP24, CD79A, P2RX5, CD83, PNOC, BLK, HLA-DQB1 
+Negative:  IGLL1, VPREB1, STMN1, MME, SOX4, ARPP21, MYB, CMTM8, AKAP12, DNTT 
+	   CD9, PPP1R14B, CDK6, MZB1, WASF1, GIHCG, LDLRAD4, LEF1, TYMS, SMIM24 
+	   SSBP2, IRF4, IL7R, UHRF1, CFAP73, EGFL7, ACSM3, P4HA2, PRSS57, ITM2C 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 7 iterations
+Normalizing across cells
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD36, CD41, CD11c, CD63, CD172a, CD35, CD11b, CD33, CD14, CD32 
+	   CD31, CD328, CD62P, CD9, CD13, CD192, CD58, CD49b, CD93, CD88 
+	   CD1d, CD224, CD54, CD39, CD64, CD86, CD101, CD141, CD29, CD107a 
+Negative:  CD2, CD352, CD5, CD3, CD7, TCR, CD81, CD52, CD27, CD127 
+	   CD278, CD45RA, CD26, CD28, CD4, CD45, CD8, CD314, KLRG1, CD226 
+	   CD47, integrinB7, IgM, CD48, CD73, HLA-E, CD270, CD161, CD62L, CD195 
+PC_ 2 
+Positive:  CD11a, CD162, CD48, CD18, CD101, CD44, CD45, CD49f, CD2, CD3 
+	   CD29, CD226, CD41, CD11c, CD328, CD11b, CD7, CD5, TCR, CD33 
+	   CD127, CD27, CD63, CD4, CD47, CD31, CD224, CD26, CD244, HLA-A-B-C 
+Negative:  CD72, CD19, CD20, CD22, CD24, IgD, CD124, CD21, CD40, CD185 
+	   CD23, CD268, CD79b, CD272, CD152, CD105, CD154, CD137, CD71, HLA-DR 
+	   CD279, Podoplanin, CD83, CD115, CD163, CD1c, CD223, CD73, CD1d, CD270 
+PC_ 3 
+Positive:  CD152, CD105, CD137, CD279, CD154, CD163, CD28, CD23, CD223, CD94 
+	   CD314, CD95, CD124, CD115, TIGIT, Podoplanin, CX3CR1, CD112, CD141, CD303 
+	   CD319, CD83, CD335, CD45RO, CD56, CD88, CD161, CD158b, CD134, CD142 
+Negative:  CD22, CD21, CD268, IgD, CD19, CD72, CD32, CD40, CD272, CD20 
+	   IgM, HLA-A-B-C, HLA-DR, CD45, CD39, CD35, CD73, CD44, CD47, CD48 
+	   CD52, CD1c, CD196, CD9, CD352, CD185, CD31, CD79b, CD49d, integrinB7 
+PC_ 4 
+Positive:  CD4, CD5, CD28, CD26, CD45RO, CD27, CD127, CD82, CD3, CD278 
+	   TCR, CD52, CD224, CD49f, CD62L, CD194, CD71, CD192, CD36, CD101 
+	   CD279, CD44, CD95, CD105, CD88, CD154, CD124, CD152, CD115, CD1d 
+Negative:  CD56, CD16, CD122, CD244, CD94, CD335, CD45RA, CD328, CD158e1, CD158 
+	   CD57, CD161, CD314, CD38, CD158b, KLRG1, CX3CR1, CD11a, CD226, CD319 
+	   CD81, CD162, CD352, CD7, CD54, HLA-A-B-C, TIGIT, CD18, CD63, CD45 
+PC_ 5 
+Positive:  CD49d, CD58, CD29, CD71, HLA-A-B-C, CD81, HLA-DR, CD47, CD244, CD319 
+	   HLA-E, CD44, CD38, CD88, CD107a, CD270, CD123, CD115, FceRIa, CD86 
+	   CD1d, CD119, CD279, CD141, CD82, CD45RO, CD105, TIGIT, CD31, CD314 
+Negative:  CD57, CD35, CD41, CD158b, CD172a, CD62P, CD56, CD101, IgD, CD158e1 
+	   CD32, CD73, CD49a, CD40, CD21, CD45RA, CD7, IgM, integrinB7, CD14 
+	   CD62L, CD127, CD5, CD49f, CD27, CD79b, CD1c, CD272, CD4, CD11b 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:43:32 UMAP embedding parameters a = 0.9922 b = 1.112
+14:43:32 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:43:34 Initializing from normalized Laplacian + noise (using irlba)
+14:43:34 Commencing optimization for 200 epochs, with 1035878 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:43:46 Optimization finished
+Warning messages:
+1: Cannot add objects with duplicate keys (offending key: PC_), setting key to 'apca_' 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ADT.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "50p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  GYPA, CA2, AHSP, NUSAP1, GYPB, CA1, CENPF, HEMGN, MYL4, RHAG 
+	   ALAS2, HBM, SLC4A1, TOP2A, SPTA1, HBD, MKI67, HMBS, KLF1, PCLAF 
+	   HIST1H1B, DLGAP5, IGHM, TLCD4, SNCA, BIRC5, TPX2, SMIM1, VPREB3, TCL1A 
+Negative:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   GZMH, CCL4, KLRB1, KLRK1, KLRF1, SAMD3, GZMB, SPON2, CD7, HOPX 
+	   IL2RB, PYHIN1, TRBC1, TRDC, MATK, SYNE1, ADGRG1, MYOM2, FCGR3A, RORA 
+PC_ 2 
+Positive:  BLVRB, GYPA, CA2, AHSP, GYPB, HEMGN, RHAG, CA1, ALAS2, KLF1 
+	   SLC4A1, HBM, HMBS, HBD, TLCD4, SNCA, SMIM1, RHCE, SPTA1, SELENBP1 
+	   TFRC, UROD, TSPO2, LYZ, S100A9, EPB42, CENPF, S100A8, HBQ1, MYL4 
+Negative:  IGHM, CD79B, CD79A, TCL1A, VPREB3, AFF3, IGHD, MS4A1, PAX5, NIBAN3 
+	   CD24, RALGPS2, SPIB, PCDH9, BANK1, BCL7A, FCRL1, CD22, IGKC, TNFRSF13C 
+	   IGLC2, CD72, FCRLA, LINC00926, IGLC1, TCF4, BACH2, LINC02397, HLA-DQA1, CCDC191 
+PC_ 3 
+Positive:  LYZ, S100A9, S100A8, VCAN, LST1, CD14, S100A12, HLA-DRA, NAMPT, AC020656.1 
+	   CFD, AC020916.1, CSF3R, KLF4, PLBD1, HLA-DRB1, PLAUR, C5AR1, RBP7, CXCL8 
+	   RHOB, CDA, CLEC4E, TREM1, MARCKS, CYP1B1, LGALS2, TMEM176B, SLC2A3, MS4A7 
+Negative:  GZMA, NKG7, CST7, CCL5, KLRD1, GNLY, PRF1, CD247, CTSW, FGFBP2 
+	   CCL4, KLRK1, GZMH, SYNE2, KLRB1, SAMD3, KLRF1, GZMB, SPON2, HOPX 
+	   CD7, GYPC, IL2RB, PYHIN1, HIST1H4C, PRDX2, MATK, TRBC1, TRDC, RORA 
+PC_ 4 
+Positive:  LTB, IL7R, TRAC, TCF7, MAL, CCR7, PRKCQ-AS1, OXNAD1, LEF1, TRABD2A 
+	   TRAT1, CAMK4, BCL2, AQP3, INPP4B, FAM102A, CD28, CHRM3-AS2, CD40LG, AL499604.1 
+	   GPR183, TNFRSF25, TSHZ2, CD69, RGCC, NELL2, LRRN3, LINC02273, CD5, PDE3B 
+Negative:  GZMB, GNLY, FGFBP2, KLRF1, NKG7, KLRD1, SPON2, PRF1, CLIC3, FCGR3A 
+	   CX3CR1, CST7, GZMH, MYOM2, TRDC, CCL4, GZMA, ADGRG1, HLA-DRA, IGFBP7 
+	   HOPX, SH2D1B, TTC38, PRSS23, S1PR5, LYZ, CTSW, IL2RB, S100A9, S100A8 
+PC_ 5 
+Positive:  IGLL1, VPREB1, STMN1, MME, SOX4, ARPP21, MYB, CMTM8, PPP1R14B, CD9 
+	   AKAP12, MZB1, DNTT, CDK6, WASF1, LDLRAD4, GIHCG, IRF4, CFAP73, ITM2C 
+	   SMIM24, ACSM3, TYMS, AEBP1, P4HA2, SSBP2, UHRF1, CD38, EGFL7, RAG2 
+Negative:  MS4A1, LINC00926, BANK1, TNFRSF13C, RALGPS2, FCER2, IGHD, HVCN1, PLPP5, FCRL1 
+	   SWAP70, HLA-DOB, ADAM28, LINC02397, HLA-DQA1, CD40, CD22, BIRC3, COL19A1, IL4R 
+	   FCRL2, CD79A, SNX22, TLR10, CD83, ARHGAP24, P2RX5, FCRL5, PNOC, RASGRP3 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 7 iterations
+Normalizing across cells
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD36, CD41, CD11c, CD63, CD172a, CD35, CD11b, CD33, CD14, CD32 
+	   CD31, CD328, CD62P, CD9, CD13, CD192, CD49b, CD58, CD93, CD88 
+	   CD1d, CD224, CD54, CD39, CD86, CD64, CD101, CD141, CD29, CD107a 
+Negative:  CD2, CD352, CD5, CD3, CD7, TCR, CD81, CD52, CD27, CD127 
+	   CD278, CD45RA, CD26, CD4, CD28, CD45, CD8, CD314, KLRG1, CD226 
+	   CD47, integrinB7, IgM, CD48, CD73, HLA-E, CD161, CD270, HLA-A-B-C, CD62L 
+PC_ 2 
+Positive:  CD11a, CD162, CD48, CD18, CD101, CD44, CD45, CD49f, CD2, CD29 
+	   CD3, CD226, CD41, CD11c, CD328, CD11b, CD7, CD5, TCR, CD33 
+	   CD127, CD63, CD27, CD224, CD31, CD95, CD4, CD47, CD244, CD26 
+Negative:  CD72, CD19, CD20, CD22, IgD, CD24, CD21, CD40, CD124, CD185 
+	   CD268, CD23, CD79b, CD272, CD152, CD105, CD154, CD137, CD71, HLA-DR 
+	   CD279, CD83, Podoplanin, CD115, CD1c, CD73, CD163, CD223, CD1d, CD270 
+PC_ 3 
+Positive:  CD152, CD105, CD137, CD279, CD154, CD163, CD28, CD223, CD23, CD124 
+	   CD115, TIGIT, CD314, CD94, CD95, Podoplanin, CX3CR1, CD112, CD141, CD303 
+	   CD319, CD83, CD335, CD45RO, CD88, CD56, CD134, CD161, CD158b, FceRIa 
+Negative:  CD22, CD21, CD268, IgD, CD32, CD19, CD72, CD272, CD40, CD20 
+	   IgM, HLA-A-B-C, CD45, CD39, HLA-DR, CD35, CD44, CD73, CD47, CD48 
+	   CD52, CD1c, CD9, CD196, CD31, CD352, CD185, CD79b, integrinB7, CD49d 
+PC_ 4 
+Positive:  CD4, CD5, CD28, CD45RO, CD127, CD82, CD26, CD27, CD3, CD278 
+	   TCR, CD52, CD224, CD194, CD49f, CD62L, CD71, CD36, CD192, CD101 
+	   CD279, CD44, CD95, CD154, CD88, CD105, CD124, CD115, CD1d, CD152 
+Negative:  CD56, CD16, CD122, CD244, CD94, CD335, CD45RA, CD328, CD158e1, CD57 
+	   CD158, CD161, CD314, CD38, CD158b, KLRG1, CX3CR1, CD11a, CD226, CD319 
+	   CD162, CD81, CD7, CD352, CD54, TIGIT, HLA-A-B-C, CD63, CD18, CD45 
+PC_ 5 
+Positive:  CD49d, CD58, CD29, CD71, HLA-A-B-C, CD81, HLA-DR, CD47, CD244, CD319 
+	   HLA-E, CD44, CD38, CD88, CD123, CD270, CD107a, FceRIa, CD115, CD86 
+	   CD119, CD1d, CD82, CD279, TIGIT, CD45RO, CD105, CD141, CD31, CD314 
+Negative:  CD57, CD35, CD41, CD172a, CD62P, CD158b, CD101, CD158e1, IgD, CD56 
+	   CD32, CD73, CD49a, CD40, CD21, CD127, CD7, CD5, CD27, CD45RA 
+	   CD62L, integrinB7, CD14, CD49f, IgM, CD158, CD4, CD1c, CD79b, CD11b 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:46:18 UMAP embedding parameters a = 0.9922 b = 1.112
+14:46:19 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:46:21 Initializing from normalized Laplacian + noise (using irlba)
+14:46:22 Commencing optimization for 200 epochs, with 1298186 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:46:36 Optimization finished
+Warning messages:
+1: Cannot add objects with duplicate keys (offending key: PC_), setting key to 'apca_' 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ADT.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "60p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   GZMH, CCL4, KLRB1, KLRF1, KLRK1, SAMD3, GZMB, SPON2, CD7, HOPX 
+	   PYHIN1, IL2RB, TRBC1, FCGR3A, TRDC, MATK, CX3CR1, SYNE1, ADGRG1, CMC1 
+Negative:  GYPA, CA2, NUSAP1, AHSP, CENPF, GYPB, CA1, HEMGN, ALAS2, RHAG 
+	   MYL4, SLC4A1, HBM, TOP2A, MKI67, HBD, SPTA1, HMBS, KLF1, PCLAF 
+	   DLGAP5, HIST1H1B, TLCD4, BIRC5, TPX2, SNCA, ASPM, PRC1, HIST1H3B, SMIM1 
+PC_ 2 
+Positive:  IGHM, CD79B, CD79A, TCL1A, VPREB3, IGHD, AFF3, MS4A1, PAX5, NIBAN3 
+	   CD24, RALGPS2, SPIB, BANK1, PCDH9, CD22, FCRL1, BCL7A, TNFRSF13C, IGKC 
+	   IGLC2, CD72, FCRLA, IGLC1, LINC00926, TCF4, LINC02397, BACH2, HLA-DQA1, CCDC191 
+Negative:  BLVRB, GYPA, CA2, GYPB, AHSP, ALAS2, CA1, HEMGN, RHAG, SLC4A1 
+	   KLF1, HBM, HMBS, HBD, TLCD4, SNCA, SMIM1, RHCE, LYZ, SPTA1 
+	   S100A9, SELENBP1, S100A8, TFRC, TSPO2, UROD, VCAN, EPB42, CENPF, NFIA 
+PC_ 3 
+Positive:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   CCL4, GZMH, KLRK1, KLRB1, KLRF1, SAMD3, SYNE2, GZMB, SPON2, HOPX 
+	   CD7, PYHIN1, IL2RB, MATK, TRDC, TRBC1, MYOM2, ADGRG1, RORA, MYBL1 
+Negative:  LYZ, S100A9, S100A8, VCAN, LST1, CD14, S100A12, NAMPT, AC020656.1, CFD 
+	   AC020916.1, HLA-DRB1, CSF3R, KLF4, PLBD1, PLAUR, C5AR1, CXCL8, SOD2, RBP7 
+	   RHOB, MARCKS, CLEC4E, TREM1, CYP1B1, HLA-DQB1, LGALS2, TMEM176B, MS4A7, LILRA5 
+PC_ 4 
+Positive:  GZMB, GNLY, FGFBP2, KLRF1, NKG7, SPON2, KLRD1, PRF1, FCGR3A, CLIC3 
+	   CX3CR1, CST7, GZMH, MYOM2, TRDC, CCL4, GZMA, ADGRG1, IGFBP7, LYZ 
+	   S100A9, S100A8, CD38, VCAN, MME, VPREB1, HOPX, PRSS23, S1PR5, SOX4 
+Negative:  LTB, IL7R, TRAC, TCF7, MAL, CCR7, PRKCQ-AS1, LEF1, TRAT1, TRABD2A 
+	   BCL2, CAMK4, AQP3, INPP4B, FAM102A, CD28, CHRM3-AS2, GPR183, AL499604.1, CD40LG 
+	   TSHZ2, TNFRSF25, CD69, RGCC, NELL2, CD6, LRRN3, LINC02273, BIRC3, CD5 
+PC_ 5 
+Positive:  IGLL1, VPREB1, STMN1, MME, SOX4, ARPP21, MYB, CMTM8, CD9, AKAP12 
+	   DNTT, CDK6, WASF1, PPP1R14B, MZB1, LEF1, CFAP73, IL7R, LDLRAD4, GIHCG 
+	   SSBP2, IRF4, SMIM24, TYMS, ACSM3, P4HA2, UHRF1, AEBP1, EGFL7, ITM2C 
+Negative:  MS4A1, LINC00926, BANK1, TNFRSF13C, RALGPS2, FCER2, IGHD, HVCN1, FCRL1, PLPP5 
+	   HLA-DQA1, SWAP70, LINC02397, HLA-DOB, CD40, ADAM28, CD22, COL19A1, FCRL2, SNX22 
+	   TLR10, BIRC3, IL4R, CD79A, CD83, P2RX5, MEF2C, ARHGAP24, PNOC, HLA-DQB1 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Normalizing across cells
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD36, CD41, CD11c, CD63, CD172a, CD35, CD11b, CD33, CD14, CD32 
+	   CD31, CD328, CD62P, CD9, CD13, CD192, CD49b, CD93, CD58, CD88 
+	   CD1d, CD224, CD54, CD39, CD86, CD64, CD101, CD141, CD29, CD107a 
+Negative:  CD2, CD352, CD3, CD5, CD7, TCR, CD81, CD52, CD27, CD127 
+	   CD278, CD45RA, CD26, CD4, CD28, CD45, CD8, CD314, KLRG1, CD226 
+	   CD47, integrinB7, IgM, CD48, CD73, HLA-E, CD161, CD270, CD62L, HLA-A-B-C 
+PC_ 2 
+Positive:  CD11a, CD162, CD48, CD18, CD101, CD44, CD45, CD49f, CD2, CD29 
+	   CD3, CD226, CD41, CD11c, CD328, CD11b, CD7, CD33, CD5, TCR 
+	   CD63, CD127, CD31, CD47, CD27, CD224, HLA-A-B-C, CD244, CD4, CD95 
+Negative:  CD72, CD19, CD20, CD22, CD24, IgD, CD124, CD21, CD40, CD23 
+	   CD185, CD268, CD79b, CD272, CD152, CD105, CD154, CD137, CD71, HLA-DR 
+	   Podoplanin, CD279, CD83, CD115, CD163, CD1c, CD223, CD73, CD270, CD1d 
+PC_ 3 
+Positive:  CD152, CD105, CD137, CD279, CD154, CD28, CD163, CD223, CD23, CD95 
+	   CD115, CD314, TIGIT, CD94, CD124, Podoplanin, CX3CR1, CD112, CD141, CD303 
+	   CD319, CD83, CD45RO, CD88, CD56, CD335, CD161, CD158b, CD134, CD142 
+Negative:  CD22, CD21, CD268, IgD, CD19, CD72, CD32, CD272, CD40, CD20 
+	   IgM, HLA-A-B-C, HLA-DR, CD45, CD39, CD35, CD73, CD44, CD47, CD48 
+	   CD52, CD1c, CD196, CD9, CD352, CD185, CD31, CD79b, integrinB7, CD49d 
+PC_ 4 
+Positive:  CD4, CD5, CD28, CD45RO, CD26, CD127, CD27, CD82, CD3, CD278 
+	   TCR, CD52, CD224, CD194, CD62L, CD49f, CD71, CD192, CD101, CD36 
+	   CD279, CD95, CD154, CD44, CD88, CD105, CD124, CD1d, CD152, CD115 
+Negative:  CD56, CD16, CD122, CD244, CD94, CD335, CD45RA, CD328, CD158e1, CD57 
+	   CD158, CD161, CD314, CD158b, CD38, KLRG1, CX3CR1, CD11a, CD226, CD319 
+	   CD162, CD81, CD352, CD7, CD54, TIGIT, HLA-A-B-C, CD18, CD63, CD45 
+PC_ 5 
+Positive:  CD49d, CD58, CD29, CD71, HLA-A-B-C, CD81, HLA-DR, CD244, CD319, HLA-E 
+	   CD47, CD44, CD38, CD270, CD88, CD107a, CD123, CD1d, CD115, FceRIa 
+	   CD86, CD119, CD279, TIGIT, CD45RO, CD141, CD314, CD105, CD31, CD11a 
+Negative:  CD57, CD41, CD35, CD158b, CD62P, CD172a, CD158e1, CD56, CD101, IgD 
+	   CD73, CD32, CD49a, CD40, CD62L, CD127, CD27, IgM, CD49f, CD21 
+	   CD45RA, CD7, integrinB7, CD5, CD4, CD158, CD14, CD26, CD1c, CD79b 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:49:55 UMAP embedding parameters a = 0.9922 b = 1.112
+14:49:56 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:49:57 Initializing from normalized Laplacian + noise (using irlba)
+14:49:59 Commencing optimization for 200 epochs, with 1564706 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:50:16 Optimization finished
+Warning messages:
+1: Cannot add objects with duplicate keys (offending key: PC_), setting key to 'apca_' 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ADT.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "70p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  NUSAP1, GYPA, CA2, AHSP, GYPB, CENPF, CA1, HEMGN, MYL4, ALAS2 
+	   HBM, TOP2A, MKI67, RHAG, SLC4A1, HBD, SPTA1, PCLAF, IGHM, HMBS 
+	   HIST1H1B, VPREB3, KLF1, DLGAP5, TCL1A, TLCD4, TPX2, SNCA, BIRC5, CD79B 
+Negative:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, IL32 
+	   FGFBP2, GZMH, CCL4, KLRB1, KLRK1, KLRF1, SAMD3, GZMB, SPON2, CD7 
+	   HOPX, PYHIN1, IL2RB, TRBC1, TRDC, MATK, FCGR3A, ADGRG1, SYNE1, CX3CR1 
+PC_ 2 
+Positive:  IGHM, CD79B, CD79A, TCL1A, VPREB3, AFF3, IGHD, MS4A1, PAX5, NIBAN3 
+	   CD24, PCDH9, BCL7A, RALGPS2, SPIB, CD72, BANK1, FCRL1, CD22, IGLC2 
+	   TNFRSF13C, BACH2, IGKC, IGLC1, FCRLA, LTB, LINC00926, TCF4, CCDC191, LINC02397 
+Negative:  LYZ, S100A9, S100A8, VCAN, BLVRB, LST1, S100A12, CD14, AC020656.1, CFD 
+	   NAMPT, AC020916.1, PLBD1, CSF3R, KLF4, PLAUR, C5AR1, CXCL8, RBP7, GYPA 
+	   CA2, GYPB, CDA, AHSP, HEMGN, KLF1, RHAG, ALAS2, CLEC4E, CA1 
+PC_ 3 
+Positive:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, GYPA, CTSW, CD247 
+	   GYPB, AHSP, PRDX2, HEMGN, ALAS2, SLC4A1, CA1, FGFBP2, CA2, RHAG 
+	   HBM, GZMH, IL32, CCL4, GYPC, HBD, KLRB1, KLRK1, HMBS, KLRF1 
+Negative:  LYZ, S100A9, HLA-DRB1, S100A8, VCAN, LST1, CD14, S100A12, NAMPT, HLA-DQB1 
+	   AC020656.1, CFD, AC020916.1, KLF4, CSF3R, MEF2C, PLBD1, MARCKS, PLAUR, C5AR1 
+	   SOD2, HLA-DQA1, CXCL8, RBP7, RHOB, IGHM, CD79A, MS4A1, MS4A7, CLEC4E 
+PC_ 4 
+Positive:  GZMB, GNLY, FGFBP2, KLRF1, SPON2, NKG7, PRF1, KLRD1, FCGR3A, CLIC3 
+	   CX3CR1, CST7, GZMH, MYOM2, TRDC, CCL4, GZMA, ADGRG1, IGFBP7, LYZ 
+	   S1PR5, S100A9, S100A8, HOPX, PRSS23, CD38, TTC38, IL2RB, SH2D1B, CTSW 
+Negative:  LTB, IL7R, TRAC, TCF7, MAL, CCR7, PRKCQ-AS1, IL32, OXNAD1, LEF1 
+	   TRABD2A, TRAT1, CAMK4, BCL2, INPP4B, AQP3, FAM102A, CD28, CHRM3-AS2, GPR183 
+	   AL499604.1, CD40LG, TSHZ2, TNFRSF25, CD69, NELL2, RGCC, LRRN3, LINC02273, BIRC3 
+PC_ 5 
+Positive:  MS4A1, LINC00926, BANK1, TNFRSF13C, RALGPS2, FCER2, IGHD, HVCN1, FCRL1, PLPP5 
+	   HLA-DOB, HLA-DQA1, SWAP70, LINC02397, CD40, ADAM28, CD22, BIRC3, COL19A1, IL4R 
+	   FCRL2, SNX22, TLR10, CD79A, CD83, ARHGAP24, PNOC, P2RX5, FCRL5, LINC01857 
+Negative:  IGLL1, VPREB1, STMN1, MME, SOX4, ARPP21, MYB, CMTM8, CD9, DNTT 
+	   AKAP12, PPP1R14B, MZB1, CDK6, WASF1, GIHCG, LDLRAD4, CFAP73, SMIM24, IRF4 
+	   SSBP2, TYMS, P4HA2, ITM2C, ACSM3, UHRF1, EGFL7, LEF1, AEBP1, SPINK2 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Normalizing across cells
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD36, CD41, CD11c, CD63, CD172a, CD35, CD11b, CD33, CD14, CD32 
+	   CD31, CD328, CD62P, CD9, CD13, CD192, CD49b, CD58, CD93, CD88 
+	   CD1d, CD224, CD54, CD39, CD86, CD64, CD101, CD141, CD29, CD107a 
+Negative:  CD2, CD352, CD5, CD3, CD7, TCR, CD81, CD52, CD27, CD127 
+	   CD278, CD45RA, CD26, CD4, CD45, CD28, CD8, CD314, KLRG1, CD226 
+	   CD47, integrinB7, IgM, CD48, CD73, HLA-E, CD161, CD270, HLA-A-B-C, CD195 
+PC_ 2 
+Positive:  CD11a, CD162, CD48, CD18, CD101, CD44, CD45, CD49f, CD2, CD29 
+	   CD3, CD226, CD41, CD11c, CD328, CD11b, CD7, TCR, CD5, CD33 
+	   CD63, CD127, CD95, CD244, CD224, CD27, CD4, CD31, CD26, CD47 
+Negative:  CD72, CD19, CD20, CD22, IgD, CD21, CD24, CD40, CD124, CD185 
+	   CD268, CD23, CD79b, CD272, CD152, CD105, CD154, HLA-DR, CD71, CD137 
+	   Podoplanin, CD1c, CD83, CD279, CD115, CD73, CD163, CD223, CD270, CD1d 
+PC_ 3 
+Positive:  CD152, CD105, CD137, CD279, CD154, CD163, CD28, CD223, CD23, CD124 
+	   CD115, TIGIT, CD314, CD94, CD95, Podoplanin, CX3CR1, CD112, CD141, CD303 
+	   CD319, CD83, CD88, CD335, CD45RO, CD56, CD134, CD161, CD158b, CD142 
+Negative:  CD22, CD21, CD268, IgD, CD32, CD19, CD72, CD272, CD40, IgM 
+	   HLA-A-B-C, CD20, CD45, CD39, HLA-DR, CD44, CD35, CD47, CD48, CD73 
+	   CD52, CD1c, CD9, CD31, CD352, CD196, CD185, CD79b, CD49d, integrinB7 
+PC_ 4 
+Positive:  CD4, CD5, CD28, CD45RO, CD127, CD26, CD27, CD82, CD3, CD278 
+	   TCR, CD52, CD224, CD194, CD62L, CD49f, CD71, CD101, CD36, CD192 
+	   CD279, CD95, CD44, CD154, CD88, CD105, CD124, CD2, CD152, CD1d 
+Negative:  CD56, CD16, CD122, CD244, CD94, CD335, CD45RA, CD328, CD158e1, CD57 
+	   CD158, CD161, CD314, CD38, CD158b, KLRG1, CX3CR1, CD11a, CD226, CD319 
+	   CD81, CD162, CD7, CD352, CD54, TIGIT, HLA-A-B-C, CD18, CD63, CD45 
+PC_ 5 
+Positive:  CD49d, CD58, CD29, CD71, HLA-A-B-C, CD81, HLA-DR, CD244, CD319, HLA-E 
+	   CD47, CD44, CD38, CD270, CD88, CD123, CD107a, CD1d, CD115, FceRIa 
+	   CD86, CD119, CD279, TIGIT, CD141, CD45RO, CD314, CD105, CD31, CD11a 
+Negative:  CD57, CD41, CD35, CD158b, CD62P, CD172a, CD56, CD158e1, IgD, CD101 
+	   CD32, CD49a, CD73, CD40, CD49f, CD21, IgM, CD127, CD62L, CD27 
+	   CD7, CD45RA, CD4, CD5, CD158, integrinB7, CD14, CD1c, CD328, CD79b 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:54:09 UMAP embedding parameters a = 0.9922 b = 1.112
+14:54:10 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:54:12 Initializing from normalized Laplacian + noise (using irlba)
+14:54:13 Commencing optimization for 200 epochs, with 1829348 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:54:33 Optimization finished
+Warning messages:
+1: Cannot add objects with duplicate keys (offending key: PC_), setting key to 'apca_' 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ADT.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "80p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  GYPA, NUSAP1, CA2, AHSP, CENPF, GYPB, CA1, HEMGN, MYL4, ALAS2 
+	   RHAG, TOP2A, HBM, SLC4A1, MKI67, HBD, SPTA1, PCLAF, HMBS, KLF1 
+	   DLGAP5, HIST1H1B, IGHM, TLCD4, VPREB3, TPX2, SNCA, BIRC5, TCL1A, ASPM 
+Negative:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   GZMH, CCL4, KLRB1, KLRF1, KLRK1, SAMD3, GZMB, SPON2, CD7, HOPX 
+	   IL2RB, PYHIN1, TRBC1, TRDC, FCGR3A, MATK, CX3CR1, SYNE1, ADGRG1, MYOM2 
+PC_ 2 
+Positive:  IGHM, CD79B, CD79A, TCL1A, VPREB3, AFF3, IGHD, MS4A1, PAX5, NIBAN3 
+	   CD24, RALGPS2, SPIB, PCDH9, BANK1, BCL7A, CD22, FCRL1, CD72, IGKC 
+	   TNFRSF13C, IGLC2, FCRLA, IGLC1, LINC00926, BACH2, TCF4, LINC02397, CCDC191, LTB 
+Negative:  BLVRB, S100A9, LYZ, S100A8, VCAN, S100A12, GYPA, LST1, CD14, CA2 
+	   GYPB, AHSP, HEMGN, ALAS2, CA1, RHAG, AC020656.1, KLF1, SLC4A1, HBM 
+	   CFD, HMBS, HBD, NAMPT, SNCA, TLCD4, AC020916.1, SMIM1, RHCE, PLBD1 
+PC_ 3 
+Positive:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   GZMH, CCL4, KLRK1, KLRB1, KLRF1, SAMD3, SPON2, GZMB, SYNE2, HOPX 
+	   IL2RB, CD7, PYHIN1, PRDX2, GYPC, TRDC, MATK, MYOM2, GYPA, ADGRG1 
+Negative:  LYZ, S100A9, S100A8, VCAN, LST1, CD14, S100A12, HLA-DRB1, NAMPT, AC020656.1 
+	   CFD, AC020916.1, KLF4, CSF3R, PLBD1, PLAUR, C5AR1, HLA-DQB1, MARCKS, CXCL8 
+	   RBP7, CTSB, RHOB, MEF2C, CDA, CLEC4E, TREM1, CYP1B1, MS4A7, CD300E 
+PC_ 4 
+Positive:  GZMB, GNLY, FGFBP2, KLRF1, SPON2, NKG7, KLRD1, PRF1, FCGR3A, CLIC3 
+	   CX3CR1, GZMH, CST7, MYOM2, TRDC, CCL4, ADGRG1, GZMA, LYZ, S100A8 
+	   S100A9, IGFBP7, VCAN, CD38, MME, VPREB1, SOX4, CD14, PRSS23, S1PR5 
+Negative:  LTB, IL7R, TRAC, TCF7, MAL, CCR7, PRKCQ-AS1, TRABD2A, LEF1, TRAT1 
+	   BCL2, CAMK4, AQP3, INPP4B, FAM102A, CD28, CHRM3-AS2, AL499604.1, GPR183, CD40LG 
+	   TSHZ2, TNFRSF25, CD69, RGCC, NELL2, LRRN3, BIRC3, LINC02273, PDE3B, ITK 
+PC_ 5 
+Positive:  MS4A1, LINC00926, BANK1, TNFRSF13C, RALGPS2, FCER2, IGHD, HVCN1, FCRL1, PLPP5 
+	   SWAP70, HLA-DQA1, HLA-DOB, LINC02397, CD40, ADAM28, CD22, COL19A1, BIRC3, FCRL2 
+	   IL4R, SNX22, TLR10, CD79A, CD83, ARHGAP24, P2RX5, PNOC, FCRL5, MEF2C 
+Negative:  IGLL1, VPREB1, STMN1, MME, SOX4, ARPP21, MYB, CMTM8, DNTT, CD9 
+	   AKAP12, PPP1R14B, MZB1, CDK6, GIHCG, WASF1, SMIM24, LDLRAD4, CFAP73, IRF4 
+	   ITM2C, LEF1, SSBP2, TYMS, IL7R, EGFL7, UHRF1, P4HA2, SPINK2, PRSS57 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Normalizing across cells
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD36, CD41, CD11c, CD63, CD172a, CD35, CD11b, CD33, CD14, CD32 
+	   CD31, CD328, CD9, CD62P, CD13, CD192, CD49b, CD93, CD58, CD88 
+	   CD1d, CD224, CD54, CD39, CD86, CD64, CD101, CD141, CD29, CD107a 
+Negative:  CD2, CD352, CD5, CD3, CD7, TCR, CD81, CD52, CD27, CD127 
+	   CD278, CD45RA, CD26, CD4, CD28, CD45, CD8, CD314, KLRG1, CD226 
+	   CD47, integrinB7, IgM, CD48, CD73, HLA-E, CD161, CD270, HLA-A-B-C, CD195 
+PC_ 2 
+Positive:  CD11a, CD162, CD48, CD18, CD101, CD44, CD45, CD49f, CD2, CD29 
+	   CD3, CD226, CD41, CD11c, CD328, CD11b, CD7, TCR, CD5, CD33 
+	   CD127, CD63, CD95, CD27, CD4, CD224, CD244, CD47, CD31, CD26 
+Negative:  CD72, CD19, CD20, CD22, IgD, CD24, CD21, CD40, CD124, CD185 
+	   CD268, CD23, CD79b, CD272, CD152, CD105, CD154, HLA-DR, CD137, CD71 
+	   Podoplanin, CD279, CD83, CD115, CD73, CD1c, CD163, CD223, CD1d, CD270 
+PC_ 3 
+Positive:  CD152, CD105, CD137, CD279, CD154, CD28, CD163, CD23, CD223, CD124 
+	   CD314, CD115, TIGIT, CD94, CD95, Podoplanin, CX3CR1, CD112, CD141, CD303 
+	   CD319, CD83, CD88, CD335, CD56, CD45RO, CD158b, CD161, CD134, CD142 
+Negative:  CD22, CD21, CD268, IgD, CD32, CD19, CD72, CD272, CD40, CD20 
+	   IgM, HLA-A-B-C, CD45, CD39, HLA-DR, CD44, CD35, CD73, CD47, CD48 
+	   CD52, CD1c, CD31, CD9, CD196, CD352, CD185, CD79b, CD49d, integrinB7 
+PC_ 4 
+Positive:  CD4, CD5, CD28, CD45RO, CD127, CD26, CD27, CD82, CD3, CD278 
+	   TCR, CD52, CD224, CD194, CD62L, CD49f, CD71, CD101, CD192, CD36 
+	   CD279, CD95, CD44, CD154, CD88, CD105, CD124, CD152, CD2, CD1d 
+Negative:  CD56, CD16, CD122, CD244, CD94, CD335, CD45RA, CD328, CD158e1, CD57 
+	   CD158, CD161, CD314, CD38, CD158b, KLRG1, CX3CR1, CD11a, CD226, CD319 
+	   CD162, CD81, CD7, CD352, CD54, TIGIT, HLA-A-B-C, CD18, CD63, CD49d 
+PC_ 5 
+Positive:  CD49d, CD58, CD29, CD71, HLA-A-B-C, CD81, HLA-DR, CD244, CD319, CD47 
+	   HLA-E, CD44, CD38, CD123, CD270, CD88, CD107a, FceRIa, CD86, CD115 
+	   CD1d, CD119, CD279, CD141, CD45RO, CD105, TIGIT, CD31, CD314, CD82 
+Negative:  CD57, CD35, CD41, CD62P, CD158b, CD172a, CD158e1, CD56, CD101, IgD 
+	   CD32, CD73, CD49a, CD40, CD49f, CD21, IgM, CD7, CD127, CD62L 
+	   CD27, CD45RA, integrinB7, CD5, CD14, CD158, CD4, CD328, CD1c, CD79b 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+14:58:59 UMAP embedding parameters a = 0.9922 b = 1.112
+14:59:00 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+14:59:02 Initializing from normalized Laplacian + noise (using irlba)
+14:59:03 Commencing optimization for 200 epochs, with 2098172 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+14:59:26 Optimization finished
+Warning messages:
+1: Cannot add objects with duplicate keys (offending key: PC_), setting key to 'apca_' 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ADT.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "90p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, FGFBP2 
+	   IL32, GZMH, CCL4, KLRB1, KLRK1, SAMD3, KLRF1, GZMB, SPON2, CD7 
+	   HOPX, PYHIN1, IL2RB, TRBC1, TRDC, MATK, ADGRG1, SYNE1, MYOM2, FCGR3A 
+Negative:  NUSAP1, GYPA, CA2, AHSP, CENPF, GYPB, CA1, MYL4, HEMGN, ALAS2 
+	   TOP2A, MKI67, HBM, RHAG, SLC4A1, HBD, SPTA1, IGHM, PCLAF, HMBS 
+	   VPREB3, KLF1, HIST1H1B, DLGAP5, TCL1A, TLCD4, SNCA, TPX2, BIRC5, CD79B 
+PC_ 2 
+Positive:  LYZ, S100A9, S100A8, VCAN, LST1, S100A12, CD14, BLVRB, AC020656.1, CFD 
+	   NAMPT, AC020916.1, PLBD1, CSF3R, KLF4, PLAUR, C5AR1, RBP7, CXCL8, CDA 
+	   CLEC4E, CYP1B1, TREM1, RETN, SOD2, RNASE2, G0S2, TMEM176B, RHOB, SLC2A3 
+Negative:  IGHM, CD79B, CD79A, TCL1A, VPREB3, AFF3, IGHD, PAX5, MS4A1, NIBAN3 
+	   CD24, PCDH9, BCL7A, SPIB, RALGPS2, CD72, BACH2, CD22, BANK1, FCRL1 
+	   IGLC1, IGLC2, TNFRSF13C, FCRLA, IGKC, LTB, CCDC191, LINC00926, TCF4, LINC02397 
+PC_ 3 
+Positive:  GYPA, AHSP, GYPB, HEMGN, NKG7, GZMA, ALAS2, CA2, CA1, SLC4A1 
+	   RHAG, HBM, CST7, PRDX2, CCL5, HBD, GNLY, HMBS, KLRD1, PRF1 
+	   KLF1, SPTA1, CTSW, TLCD4, CD247, GYPC, RHCE, SMIM1, MYL4, FGFBP2 
+Negative:  HLA-DRB1, LYZ, S100A9, S100A8, VCAN, LST1, CD14, S100A12, HLA-DQB1, NAMPT 
+	   AC020656.1, CFD, MEF2C, AC020916.1, KLF4, HLA-DQA1, MARCKS, CSF3R, PLBD1, PLAUR 
+	   C5AR1, IGHM, CD79A, SOD2, MS4A1, IGHD, RHOB, CXCL8, RBP7, TCL1A 
+PC_ 4 
+Positive:  LTB, IL7R, TRAC, TCF7, MAL, CCR7, PRKCQ-AS1, OXNAD1, IL32, LEF1 
+	   TRABD2A, TRAT1, CAMK4, BCL2, AQP3, INPP4B, FAM102A, CD28, CHRM3-AS2, CD40LG 
+	   AL499604.1, GPR183, TSHZ2, TNFRSF25, CD69, RGCC, NELL2, CD6, LRRN3, LINC02273 
+Negative:  GZMB, GNLY, FGFBP2, KLRF1, NKG7, KLRD1, SPON2, PRF1, FCGR3A, CLIC3 
+	   CX3CR1, CST7, GZMH, MYOM2, CCL4, GZMA, TRDC, ADGRG1, IGFBP7, HOPX 
+	   S1PR5, PRSS23, IL2RB, LYZ, SH2D1B, TTC38, CTSW, S100A8, S100A9, TBX21 
+PC_ 5 
+Positive:  IGLL1, VPREB1, STMN1, MME, SOX4, ARPP21, MYB, CMTM8, CD9, DNTT 
+	   AKAP12, MZB1, PPP1R14B, CDK6, WASF1, LDLRAD4, GIHCG, CFAP73, IRF4, SMIM24 
+	   TYMS, SSBP2, UHRF1, ACSM3, P4HA2, ITM2C, AEBP1, EGFL7, CD38, PRSS57 
+Negative:  MS4A1, LINC00926, BANK1, TNFRSF13C, RALGPS2, FCER2, IGHD, HVCN1, FCRL1, PLPP5 
+	   SWAP70, HLA-DOB, HLA-DQA1, LINC02397, CD40, ADAM28, CD22, BIRC3, IL4R, COL19A1 
+	   FCRL2, SNX22, TLR10, CD79A, CD83, ARHGAP24, P2RX5, PNOC, FCRL5, LINC01857 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Normalizing across cells
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD36, CD41, CD11c, CD63, CD172a, CD35, CD11b, CD33, CD14, CD32 
+	   CD31, CD328, CD9, CD62P, CD13, CD192, CD49b, CD93, CD58, CD88 
+	   CD1d, CD224, CD54, CD39, CD86, CD64, CD101, CD141, CD29, CD107a 
+Negative:  CD2, CD352, CD5, CD3, CD7, TCR, CD81, CD52, CD27, CD127 
+	   CD278, CD45RA, CD26, CD4, CD28, CD45, CD8, CD314, KLRG1, CD226 
+	   CD47, integrinB7, IgM, CD48, CD73, HLA-E, CD161, CD270, HLA-A-B-C, CD94 
+PC_ 2 
+Positive:  CD11a, CD162, CD48, CD18, CD101, CD44, CD45, CD49f, CD2, CD29 
+	   CD3, CD226, CD41, CD11c, CD328, CD11b, CD7, CD5, TCR, CD33 
+	   CD127, CD63, CD27, CD95, CD4, CD224, CD47, CD244, CD31, CD26 
+Negative:  CD72, CD19, CD20, CD22, IgD, CD24, CD21, CD40, CD124, CD185 
+	   CD268, CD23, CD79b, CD272, CD152, CD105, CD154, CD137, CD71, HLA-DR 
+	   Podoplanin, CD279, CD83, CD115, CD1c, CD73, CD163, CD223, CD270, CD1d 
+PC_ 3 
+Positive:  CD152, CD105, CD137, CD279, CD154, CD28, CD163, CD223, CD23, CD124 
+	   TIGIT, CD115, CD94, CD314, CD95, Podoplanin, CX3CR1, CD112, CD141, CD303 
+	   CD319, CD83, CD88, CD335, CD56, CD45RO, CD158b, CD161, CD134, CD142 
+Negative:  CD22, CD21, CD268, IgD, CD19, CD32, CD72, CD40, CD272, CD20 
+	   IgM, HLA-A-B-C, CD45, CD39, HLA-DR, CD35, CD44, CD73, CD47, CD48 
+	   CD52, CD1c, CD9, CD31, CD196, CD352, CD185, CD79b, integrinB7, CD49d 
+PC_ 4 
+Positive:  CD4, CD5, CD28, CD45RO, CD127, CD26, CD82, CD27, CD3, CD278 
+	   TCR, CD52, CD224, CD194, CD62L, CD49f, CD71, CD101, CD192, CD36 
+	   CD279, CD95, CD44, CD154, CD88, CD105, CD124, CD152, CD1d, CD2 
+Negative:  CD56, CD16, CD122, CD244, CD94, CD335, CD45RA, CD328, CD158e1, CD158 
+	   CD57, CD161, CD314, CD38, CD158b, KLRG1, CX3CR1, CD11a, CD226, CD319 
+	   CD162, CD81, CD7, CD352, CD54, TIGIT, HLA-A-B-C, CD18, CD63, CD45 
+PC_ 5 
+Positive:  CD49d, CD58, CD29, CD71, HLA-A-B-C, CD81, HLA-DR, CD244, CD319, HLA-E 
+	   CD47, CD44, CD38, CD270, CD88, CD107a, CD123, CD115, CD1d, FceRIa 
+	   CD86, CD119, CD279, CD45RO, TIGIT, CD141, CD105, CD314, CD31, CD82 
+Negative:  CD57, CD35, CD41, CD158b, CD62P, CD172a, CD158e1, CD56, CD101, IgD 
+	   CD32, CD73, CD49a, CD40, CD49f, IgM, CD127, CD21, CD62L, CD27 
+	   CD45RA, CD7, integrinB7, CD5, CD4, CD158, CD14, CD79b, CD328, CD1c 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 10/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+15:04:37 UMAP embedding parameters a = 0.9922 b = 1.112
+15:04:38 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+15:04:40 Initializing from normalized Laplacian + noise (using irlba)
+15:04:42 Commencing optimization for 200 epochs, with 2365288 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+15:05:07 Optimization finished
+Warning messages:
+1: Cannot add objects with duplicate keys (offending key: PC_), setting key to 'apca_' 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ADT.weight are used to store the modality weights
+> 
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+Loading required package: GenomeInfoDb
+Attaching SeuratObject
+
+Attaching package: ‘Matrix’
+
+The following object is masked from ‘package:S4Vectors’:
+
+    expand
+
+Loading required package: Rcpp
+> args <- commandArgs(trailingOnly = TRUE)
+> print(args)
+[1] "100p"
+> 
+> run_smmit(args[1])
+Performing log-normalization
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating gene variances
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Calculating feature variances of standardized and clipped values
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CTSW, CD247, IL32 
+	   FGFBP2, GZMH, CCL4, KLRB1, KLRK1, SAMD3, KLRF1, GZMB, CD7, SPON2 
+	   HOPX, IL2RB, PYHIN1, TRBC1, TRDC, MATK, ADGRG1, FCGR3A, SYNE1, MYOM2 
+Negative:  NUSAP1, GYPA, CA2, AHSP, CENPF, GYPB, CA1, HEMGN, MYL4, TOP2A 
+	   ALAS2, MKI67, HBM, RHAG, SLC4A1, SPTA1, IGHM, HBD, PCLAF, VPREB3 
+	   HMBS, KLF1, HIST1H1B, TCL1A, DLGAP5, TLCD4, TPX2, CD79B, BIRC5, CD24 
+PC_ 2 
+Positive:  IGHM, CD79B, CD79A, TCL1A, VPREB3, AFF3, IGHD, MS4A1, PAX5, NIBAN3 
+	   CD24, SPIB, RALGPS2, PCDH9, BCL7A, BANK1, FCRL1, CD72, CD22, IGKC 
+	   TNFRSF13C, IGLC2, FCRLA, IGLC1, BACH2, LINC00926, TCF4, LINC02397, CCDC191, MZB1 
+Negative:  BLVRB, S100A9, LYZ, S100A8, GYPA, VCAN, CA2, GYPB, AHSP, HEMGN 
+	   CA1, ALAS2, RHAG, S100A12, KLF1, CD14, SLC4A1, LST1, HBM, HMBS 
+	   HBD, SNCA, AC020656.1, TLCD4, SMIM1, RHCE, CFD, TFRC, NAMPT, SPTA1 
+PC_ 3 
+Positive:  NKG7, GZMA, CST7, CCL5, GNLY, KLRD1, PRF1, CD247, CTSW, FGFBP2 
+	   GZMH, IL32, CCL4, KLRK1, KLRB1, SAMD3, KLRF1, SYNE2, PRDX2, SPON2 
+	   GYPC, GZMB, CD7, HOPX, GYPA, IL2RB, PYHIN1, AHSP, GYPB, HEMGN 
+Negative:  LYZ, S100A9, S100A8, VCAN, LST1, CD14, S100A12, NAMPT, HLA-DRB1, AC020656.1 
+	   CFD, AC020916.1, KLF4, CSF3R, PLBD1, PLAUR, C5AR1, CXCL8, RBP7, HLA-DQB1 
+	   MARCKS, RHOB, CDA, CLEC4E, TREM1, CYP1B1, MS4A7, CD300E, HLA-DPB1, LGALS2 
+PC_ 4 
+Positive:  GZMB, GNLY, FGFBP2, KLRF1, NKG7, SPON2, KLRD1, PRF1, FCGR3A, CLIC3 
+	   CX3CR1, CST7, GZMH, MYOM2, CCL4, TRDC, GZMA, ADGRG1, IGFBP7, LYZ 
+	   HOPX, S1PR5, PRSS23, SH2D1B, IL2RB, TTC38, CTSW, S100A9, S100A8, TBX21 
+Negative:  LTB, IL7R, TRAC, TCF7, MAL, CCR7, PRKCQ-AS1, IL32, OXNAD1, LEF1 
+	   TRABD2A, TRAT1, CAMK4, BCL2, AQP3, INPP4B, FAM102A, CD28, CHRM3-AS2, AL499604.1 
+	   CD40LG, GPR183, TSHZ2, TNFRSF25, CD69, RGCC, NELL2, CD6, LRRN3, LINC02273 
+PC_ 5 
+Positive:  IGLL1, VPREB1, STMN1, MME, SOX4, ARPP21, MYB, CMTM8, CD9, AKAP12 
+	   DNTT, MZB1, PPP1R14B, WASF1, CDK6, LDLRAD4, CFAP73, GIHCG, IRF4, TYMS 
+	   SSBP2, SMIM24, P4HA2, ACSM3, UHRF1, AEBP1, ITM2C, CD38, LEF1, EGFL7 
+Negative:  MS4A1, LINC00926, BANK1, TNFRSF13C, RALGPS2, FCER2, IGHD, HVCN1, FCRL1, PLPP5 
+	   HLA-DQA1, HLA-DOB, SWAP70, LINC02397, ADAM28, CD40, CD22, BIRC3, COL19A1, FCRL2 
+	   IL4R, TLR10, SNX22, CD79A, CD83, P2RX5, ARHGAP24, PNOC, FCRL5, LINC01857 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Normalizing across cells
+Centering and scaling data matrix
+  |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+PC_ 1 
+Positive:  CD36, CD41, CD11c, CD63, CD172a, CD35, CD11b, CD33, CD14, CD32 
+	   CD31, CD328, CD9, CD62P, CD13, CD192, CD49b, CD93, CD58, CD88 
+	   CD1d, CD224, CD54, CD39, CD86, CD64, CD101, CD141, CD29, CD107a 
+Negative:  CD2, CD352, CD5, CD3, CD7, TCR, CD81, CD52, CD27, CD127 
+	   CD278, CD45RA, CD26, CD4, CD28, CD45, CD8, CD314, KLRG1, CD226 
+	   CD47, integrinB7, IgM, CD48, CD73, HLA-E, CD161, CD270, HLA-A-B-C, CD195 
+PC_ 2 
+Positive:  CD11a, CD162, CD48, CD18, CD101, CD44, CD45, CD49f, CD2, CD29 
+	   CD3, CD226, CD41, CD11c, CD328, CD11b, CD7, CD5, TCR, CD33 
+	   CD127, CD63, CD95, CD27, CD224, CD4, CD47, CD244, CD31, CD26 
+Negative:  CD72, CD19, CD20, CD22, IgD, CD24, CD21, CD40, CD124, CD185 
+	   CD268, CD23, CD79b, CD272, CD152, CD105, CD154, CD137, HLA-DR, CD71 
+	   Podoplanin, CD83, CD279, CD115, CD1c, CD73, CD163, CD223, CD270, CD1d 
+PC_ 3 
+Positive:  CD152, CD105, CD137, CD279, CD154, CD28, CD163, CD223, CD23, CD124 
+	   TIGIT, CD115, CD314, CD94, CD95, Podoplanin, CX3CR1, CD112, CD141, CD303 
+	   CD319, CD83, CD88, CD335, CD56, CD45RO, CD161, CD134, CD158b, CD142 
+Negative:  CD22, CD21, CD268, IgD, CD32, CD19, CD72, CD272, CD40, CD20 
+	   IgM, HLA-A-B-C, CD45, CD39, HLA-DR, CD35, CD44, CD73, CD47, CD48 
+	   CD52, CD1c, CD9, CD31, CD196, CD352, CD185, CD79b, CD49d, integrinB7 
+PC_ 4 
+Positive:  CD4, CD5, CD28, CD45RO, CD127, CD26, CD82, CD27, CD3, CD278 
+	   TCR, CD52, CD224, CD194, CD62L, CD49f, CD71, CD101, CD192, CD36 
+	   CD279, CD95, CD44, CD154, CD88, CD105, CD124, CD152, CD1d, CD115 
+Negative:  CD56, CD16, CD122, CD244, CD94, CD335, CD45RA, CD328, CD158e1, CD158 
+	   CD57, CD161, CD314, CD38, CD158b, KLRG1, CX3CR1, CD11a, CD226, CD319 
+	   CD162, CD81, CD352, CD7, CD54, TIGIT, HLA-A-B-C, CD18, CD63, CD45 
+PC_ 5 
+Positive:  CD49d, CD58, CD29, CD71, HLA-A-B-C, CD81, HLA-DR, CD244, CD319, HLA-E 
+	   CD47, CD44, CD38, CD270, CD88, CD123, CD107a, CD115, CD1d, FceRIa 
+	   CD86, CD119, CD279, TIGIT, CD45RO, CD141, CD105, CD314, CD31, CD11a 
+Negative:  CD57, CD35, CD41, CD62P, CD158b, CD172a, CD158e1, CD56, CD101, IgD 
+	   CD32, CD73, CD49a, CD40, CD49f, IgM, CD21, CD127, CD62L, CD27 
+	   CD7, CD45RA, CD5, integrinB7, CD4, CD14, CD158, CD79b, CD1c, CD328 
+Harmony 1/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 2/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 3/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 4/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 5/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 6/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 7/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 8/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony 9/10
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+Harmony converged after 9 iterations
+Calculating cell-specific modality weights
+Finding 20 nearest neighbors for each modality.
+Calculating kernel bandwidths
+Finding multimodal neighbors
+Constructing multimodal KNN graph
+Constructing multimodal SNN graph
+Warning: The default method for RunUMAP has changed from calling Python UMAP via reticulate to the R-native UWOT using the cosine metric
+To use Python UMAP via reticulate, set umap.method to 'umap-learn' and metric to 'correlation'
+This message will be shown once per session
+15:10:41 UMAP embedding parameters a = 0.9922 b = 1.112
+15:10:42 Commencing smooth kNN distance calibration using 1 thread with target n_neighbors = 20
+15:10:44 Initializing from normalized Laplacian + noise (using irlba)
+15:10:46 Commencing optimization for 200 epochs, with 2630230 positive edges
+Using method 'umap'
+0%   10   20   30   40   50   60   70   80   90   100%
+[----|----|----|----|----|----|----|----|----|----|
+**************************************************|
+15:11:14 Optimization finished
+Warning messages:
+1: Cannot add objects with duplicate keys (offending key: PC_), setting key to 'apca_' 
+2: In FindMultiModalNeighbors(object = obj, reduction.list = list("integrated_rna",  :
+  The number of provided modality.weight.name is not equal to the number of modalities. RNA.weight ADT.weight are used to store the modality weights
+> 
